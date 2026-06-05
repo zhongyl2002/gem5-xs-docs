@@ -1,0 +1,3111 @@
+<!DOCTYPE html><html><head>
+      <title>指令说明文档</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/zyl/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.20/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <!-- The content below will be included at the end of the <head> element. --><script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script></head><body for="html-export">
+    
+    
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="rvne-指令集完整参考手册">RVNE 指令集完整参考手册 </h1>
+<h2 id="版本说明">版本说明 </h2>
+<p>本文档整合了多个RVNE指令集文档的内容，提供完整的指令参考。</p>
+<p><strong>注意</strong>：</p>
+<ul>
+<li>本文档包含46个正式指令的完整说明</li>
+<li>指令命名规范：所有指令名称使用下划线分隔（如movw_wv，而非movw.wv）</li>
+</ul>
+<hr>
+<h2 id="目录">目录 </h2>
+<ol>
+<li><a href="#%E5%AF%84%E5%AD%98%E5%99%A8%E6%9E%B6%E6%9E%84">寄存器架构</a></li>
+<li><a href="#%E6%8C%87%E4%BB%A4%E7%B1%BB%E5%9E%8B%E8%AF%B4%E6%98%8E">指令类型说明</a></li>
+<li><a href="#weight-shift%E6%9C%BA%E5%88%B6">Weight Shift机制</a></li>
+<li><a href="#%E6%8C%87%E4%BB%A4%E5%88%86%E7%B1%BB%E8%AF%A6%E8%A7%A3">指令分类详解</a>
+<ul>
+<li><a href="#%E5%90%91%E9%87%8F%E5%8A%A0%E8%BD%BD%E7%B1%BB%E6%8C%87%E4%BB%A4">向量加载类指令</a></li>
+<li><a href="#%E5%90%91%E9%87%8F%E5%86%99%E5%9B%9E%E7%B1%BB%E6%8C%87%E4%BB%A4">向量写回类指令</a></li>
+<li><a href="#%E6%95%B0%E6%8D%AE%E7%A7%BB%E5%8A%A8%E7%B1%BB%E6%8C%87%E4%BB%A4">数据移动类指令</a></li>
+<li><a href="#%E7%94%B5%E6%B5%81%E8%AE%A1%E7%AE%97%E7%B1%BB%E6%8C%87%E4%BB%A4">电流计算类指令</a></li>
+<li><a href="#spm%E4%BC%98%E5%8C%96%E5%8A%A0%E9%80%9F%E6%8C%87%E4%BB%A4">SPM优化加速指令</a></li>
+<li><a href="#%E7%8A%B6%E6%80%81%E6%9B%B4%E6%96%B0%E7%B1%BB%E6%8C%87%E4%BB%A4">状态更新类指令</a></li>
+<li><a href="#%E6%B6%B2%E4%BD%93%E7%8A%B6%E6%80%81%E5%A4%84%E7%90%86%E6%8C%87%E4%BB%A4">液体状态处理指令</a></li>
+<li><a href="#%E6%B6%B2%E4%BD%93%E7%8A%B6%E6%80%81%E6%B8%85%E9%9B%B6%E6%8C%87%E4%BB%A4">液体状态清零指令</a></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="寄存器架构">寄存器架构 </h2>
+<h3 id="扩展寄存器组">扩展寄存器组 </h3>
+<table>
+<thead>
+<tr>
+<th>类型编号</th>
+<th>名称（缩写）</th>
+<th>全称</th>
+<th>数量</th>
+<th>位宽</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>WVR</td>
+<td>Weight Vector Register<br>权值向量寄存器</td>
+<td>128</td>
+<td>32-bit</td>
+<td>存储神经元扇入权值，每个寄存器存放8个4-bit权值，总容量1024个权值（4096b）</td>
+</tr>
+<tr>
+<td>1</td>
+<td>SVR</td>
+<td>Spike Vector Register<br>脉冲向量寄存器</td>
+<td>32</td>
+<td>32-bit</td>
+<td>存储输入脉冲序列，每个寄存器存放32个1-bit脉冲，总容量1024个脉冲（1024b）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SOR</td>
+<td>Spike Output Register<br>脉冲输出寄存器</td>
+<td>32</td>
+<td>32-bit</td>
+<td>存储神经元输出脉冲，每个寄存器存放32个1-bit输出脉冲，总容量1024个输出（1024b）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>NCR</td>
+<td>Neuron Current Register<br>神经元电流寄存器</td>
+<td>1024</td>
+<td>32-bit</td>
+<td>存储神经元电流状态，每个寄存器存放1个32-bit电流值，总容量1024个电流状态（32KB）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>NVR</td>
+<td>Neuron Voltage Register<br>神经元电压寄存器</td>
+<td>1024</td>
+<td>32-bit</td>
+<td>存储神经元电压状态，每个寄存器存放1个32-bit电压值，总容量1024个电压状态（32KB）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>NSR</td>
+<td>Neuron State Register<br>神经元状态寄存器</td>
+<td>1024</td>
+<td>8-bit</td>
+<td>存储神经元液体状态，每个寄存器存放1个8-bit状态值，总容量1024个状态（8KB）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>NPR</td>
+<td>Neuron Period Register<br>神经元周期寄存器</td>
+<td>1024</td>
+<td>8-bit</td>
+<td>存储神经元不应期周期，每个寄存器存放1个8-bit周期值，总容量1024个周期值（8KB）</td>
+</tr>
+<tr>
+<td>7</td>
+<td>NTR</td>
+<td>Neuron Type Register<br>神经元类型寄存器</td>
+<td>32</td>
+<td>32-bit</td>
+<td>存储神经元类型分布，每个寄存器存放32个1-bit类型标识，总容量1024个类型（1024b）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>VTR</td>
+<td>Voltage Threshold Register<br>电压阈值寄存器</td>
+<td>2</td>
+<td>32-bit</td>
+<td>存储电压阈值参数，VTR[0]（抑制型）和VTR[1]（激活型）各32-bit</td>
+</tr>
+<tr>
+<td>9</td>
+<td>RPR</td>
+<td>Refractory Period Register<br>不应期阈值寄存器</td>
+<td>2</td>
+<td>32-bit</td>
+<td>存储不应期阈值参数，RPR[0]（抑制型）和RPR[1]（激活型）各32-bit</td>
+</tr>
+<tr>
+<td>10</td>
+<td>LPR</td>
+<td>Leaky Parameter Register<br>漏流参数寄存器</td>
+<td>2</td>
+<td>32-bit</td>
+<td>存储漏流计算参数，LPR[0]（抑制型）和LPR[1]（激活型）各32-bit</td>
+</tr>
+<tr>
+<td>11</td>
+<td>RVR</td>
+<td>Reset Voltage Register<br>重置电压寄存器</td>
+<td>2</td>
+<td>32-bit</td>
+<td>存储重置电压值，RVR[0]（抑制型）和RVR[1]（激活型）各32-bit</td>
+</tr>
+<tr>
+<td>12</td>
+<td>RCR</td>
+<td>Reset Current Register<br>重置电流寄存器</td>
+<td>2</td>
+<td>32-bit</td>
+<td>存储重置电流值，RCR[0]（抑制型）和RCR[1]（激活型）各32-bit</td>
+</tr>
+<tr>
+<td>13</td>
+<td>TVR</td>
+<td>Topology Vector Register<br>拓扑连接矩阵向量寄存器</td>
+<td>32</td>
+<td>32-bit</td>
+<td>32个32bit的拓扑连接矩阵向量寄存器，满载1024bit连接矩阵</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spm-scratchpad-memory-架构">SPM (Scratchpad Memory) 架构 </h3>
+<h4 id="概述">概述 </h4>
+<p>SPM（Scratchpad Memory，暂存器存储器）是一种片上高速存储器，专为la_wv、la_sv、la_v和sa_v指令提供确定性单周期访问的512位数据存储。与传统内存不同，SPM提供可预测的访问延迟和更高的带宽，非常适合神经网络计算中的大规模数据传输。</p>
+<h4 id="存储器配置">存储器配置 </h4>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>规格</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>地址宽度</strong></td>
+<td>12位</td>
+<td>地址范围：0x000 - 0xFFF (4096个地址)</td>
+</tr>
+<tr>
+<td><strong>数据宽度</strong></td>
+<td>512位 (64字节)</td>
+<td>每个地址存储512位数据</td>
+</tr>
+<tr>
+<td><strong>总容量</strong></td>
+<td>256 KB</td>
+<td>4096地址 × 64字节/地址 = 262,144字节</td>
+</tr>
+<tr>
+<td><strong>访问粒度</strong></td>
+<td>512位</td>
+<td>每次读/写操作传输完整的64字节</td>
+</tr>
+<tr>
+<td><strong>访问延迟</strong></td>
+<td>单周期</td>
+<td>提供确定性的访问性能</td>
+</tr>
+</tbody>
+</table>
+<h4 id="地址提取">地址提取 </h4>
+<p>la_v和sa_v指令从通用寄存器中提取12位SPM地址：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">// la_v指令：从rs1提取SPM地址（加载操作）</span>
+<span class="token class-name">uint32_t</span> spm_addr <span class="token operator">=</span> R<span class="token punctuation">[</span>rs1<span class="token punctuation">]</span> <span class="token operator">&amp;</span> <span class="token number">0xFFF</span><span class="token punctuation">;</span>  <span class="token comment">// 取rs1的低12位作为SPM地址</span>
+
+<span class="token comment">// sa_v指令：从rs2提取SPM地址（存储操作）</span>
+<span class="token class-name">uint32_t</span> spm_addr <span class="token operator">=</span> R<span class="token punctuation">[</span>rs2<span class="token punctuation">]</span> <span class="token operator">&amp;</span> <span class="token number">0xFFF</span><span class="token punctuation">;</span>  <span class="token comment">// 取rs2的低12位作为SPM地址</span>
+</code></pre><p><strong>注意</strong>：只使用寄存器值的低12位，高位被忽略，允许在寄存器的其他位中存储额外信息而不影响SPM寻址。</p>
+<h4 id="数据组织">数据组织 </h4>
+<p>SPM内存按地址组织，每个地址存储512位（64字节）的连续数据：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>SPM存储器布局：
+地址 0x000: [512位数据] (字节0-63)
+地址 0x001: [512位数据] (字节0-63)
+...
+地址 0xFFF: [512位数据] (字节0-63)
+</code></pre><h4 id="与向量寄存器的映射">与向量寄存器的映射 </h4>
+<p>512位SPM数据与不同类型的向量寄存器组对应关系：</p>
+<table>
+<thead>
+<tr>
+<th>寄存器类型</th>
+<th>数据映射</th>
+<th>寄存器数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NCR/NVR</strong></td>
+<td>16个32位寄存器</td>
+<td>512位 = 16 × 32位</td>
+</tr>
+<tr>
+<td><strong>NSR/NPR</strong></td>
+<td>64个8位寄存器</td>
+<td>512位 = 64 × 8位</td>
+</tr>
+<tr>
+<td><strong>TVR</strong></td>
+<td>16个32位寄存器</td>
+<td>512位 = 16 × 32位</td>
+</tr>
+</tbody>
+</table>
+<h4 id="使用场景">使用场景 </h4>
+<ol>
+<li><strong>批量数据加载</strong>：la_v指令从SPM一次性加载512位数据到寄存器组</li>
+<li><strong>批量数据存储</strong>：sa_v指令将寄存器组的512位数据一次性存储到SPM</li>
+<li><strong>上下文切换</strong>：快速保存和恢复神经元状态</li>
+<li><strong>数据预取</strong>：为计算密集型操作预加载数据</li>
+<li><strong>中间结果缓存</strong>：存储计算过程中的临时数据</li>
+</ol>
+<h4 id="访问特性">访问特性 </h4>
+<ul>
+<li><strong>确定性延迟</strong>：单周期访问，无缓存未命中风险</li>
+<li><strong>高带宽</strong>：每次访问传输512位（64字节）</li>
+<li><strong>地址独立性</strong>：每个地址独立访问，支持乱序访问</li>
+<li><strong>数据对齐</strong>：自动按512位对齐，简化硬件设计</li>
+</ul>
+<h3 id="数据类型说明">数据类型说明 </h3>
+<h4 id="权值数据类型">权值数据类型 </h4>
+<ul>
+<li><strong>WVR中的4位有符号数</strong>：范围-8到+7，位段分布：s0=[3:0], s1=[7:4], s2=[11:8], s3=[15:12], s4=[19:16], s5=[23:20], s6=[27:24], s7=[31:28]</li>
+<li><strong>WVR中的8位有符号数</strong>：范围-128到+127，用于高精度计算</li>
+<li><strong>NCR中的8位有符号数</strong>：范围-128到+127，按8位段访问</li>
+</ul>
+<h4 id="电流和电压数据">电流和电压数据 </h4>
+<ul>
+<li><strong>NCR（神经元电流寄存器）</strong>：32位有符号整数，范围-2<sup>31到2</sup>31-1</li>
+<li><strong>NVR（神经元电压寄存器）</strong>：32位有符号整数，范围-2<sup>31到2</sup>31-1</li>
+</ul>
+<h4 id="脉冲数据">脉冲数据 </h4>
+<ul>
+<li><strong>SVR脉冲数据</strong>：1位二进制脉冲，取值0或1</li>
+<li><strong>SOR脉冲输出</strong>：1位二进制脉冲，取值0或1</li>
+</ul>
+<hr>
+<h2 id="指令类型说明">指令类型说明 </h2>
+<h3 id="i型指令立即数操作加载类">I型指令（立即数操作/加载类） </h3>
+<h4 id="核心特征">核心特征 </h4>
+<ul>
+<li><strong>字段结构</strong>：包含12位立即数（<code>imm[11:0]</code>）、源寄存器<code>rs1</code>、功能码<code>funct3</code>、目标寄存器<code>rd</code>和操作码<code>opcode</code></li>
+<li><strong>功能定位</strong>：主要用于<strong>立即数运算</strong>或<strong>从内存加载数据</strong>到寄存器</li>
+</ul>
+<h4 id="字段说明">字段说明 </h4>
+<table>
+<thead>
+<tr>
+<th>字段位</th>
+<th>作用</th>
+<th>示例指令功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>imm[11:0]</code></td>
+<td>12位立即数（地址偏移/常数）</td>
+<td><code>lw_wv rd,imm(rs1)</code>：从内存地址<code>rs1+imm</code>加载数据到WVR</td>
+</tr>
+<tr>
+<td><code>rs1[4:0]</code></td>
+<td>源寄存器地址索引</td>
+<td>提供内存基址</td>
+</tr>
+<tr>
+<td><code>funct3[2:0]</code></td>
+<td>区分具体操作类型</td>
+<td><code>000</code>=<code>lw_wv</code>, <code>001</code>=<code>ld_wv</code></td>
+</tr>
+<tr>
+<td><code>rd[4:0]</code></td>
+<td>目标寄存器索引</td>
+<td>指定WVR/SVR等扩展寄存器</td>
+</tr>
+<tr>
+<td><code>opcode[6:0]</code></td>
+<td>固定操作码（<code>0101011</code>）</td>
+<td>标识为I型扩展指令</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s型指令存储类">S型指令（存储类） </h3>
+<h4 id="核心特征-1">核心特征 </h4>
+<ul>
+<li><strong>字段结构</strong>：立即数被拆分为<code>imm[11:5]</code>和<code>imm[4:0]</code>，新增<code>rs2</code>字段（无<code>rd</code>）</li>
+<li><strong>功能定位</strong>：专用于<strong>将寄存器数据写入内存</strong></li>
+</ul>
+<h4 id="字段说明-1">字段说明 </h4>
+<table>
+<thead>
+<tr>
+<th>字段位</th>
+<th>作用</th>
+<th>示例指令功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>imm[11:5]</code></td>
+<td>立即数高位</td>
+<td>与<code>imm[4:0]</code>拼接成12位地址偏移</td>
+</tr>
+<tr>
+<td><code>rs2[4:0]</code></td>
+<td>源寄存器地址索引</td>
+<td>提供待写回的数据（如NCR索引）</td>
+</tr>
+<tr>
+<td><code>rs1[4:0]</code></td>
+<td>基址寄存器索引</td>
+<td>内存写入地址基址</td>
+</tr>
+<tr>
+<td><code>funct3[2:0]</code></td>
+<td>操作类型标识</td>
+<td><code>101</code>=<code>sw_v</code>, <code>110</code>=<code>sd_v</code></td>
+</tr>
+<tr>
+<td><code>imm[4:0]</code></td>
+<td>立即数低位</td>
+<td>与高位拼接</td>
+</tr>
+<tr>
+<td><code>opcode[6:0]</code></td>
+<td>固定操作码（<code>0101011</code>）</td>
+<td>标识为S型扩展指令</td>
+</tr>
+</tbody>
+</table>
+<h3 id="r型指令寄存器-寄存器操作">R型指令（寄存器-寄存器操作） </h3>
+<h4 id="核心特征-2">核心特征 </h4>
+<ul>
+<li><strong>字段结构</strong>：无立即数，含<code>funct7</code>、<code>rs2</code>、<code>rs1</code>、<code>funct3</code>、<code>rd</code>和<code>opcode</code></li>
+<li><strong>功能定位</strong>：支持<strong>多寄存器操作</strong>，实现复杂计算或控制</li>
+</ul>
+<h4 id="字段说明-2">字段说明 </h4>
+<table>
+<thead>
+<tr>
+<th>字段位</th>
+<th>作用</th>
+<th>示例指令功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>funct7[6:0]</code></td>
+<td>扩展操作码</td>
+<td>区分同类操作（如<code>0000001</code>=<code>movw_v</code>）</td>
+</tr>
+<tr>
+<td><code>rs2[4:0]</code></td>
+<td>第二源寄存器索引</td>
+<td>提供权值/SVR索引（如<code>acc</code>指令）</td>
+</tr>
+<tr>
+<td><code>rs1[4:0]</code></td>
+<td>第一源寄存器索引</td>
+<td>提供基址/数据（如<code>la_wv</code>）</td>
+</tr>
+<tr>
+<td><code>funct3[2:0]</code></td>
+<td>基础操作码</td>
+<td>固定为<code>111</code>（标识扩展指令）</td>
+</tr>
+<tr>
+<td><code>rd[4:0]</code></td>
+<td>目标寄存器索引</td>
+<td>存储结果（如<code>mac.ns</code>的<code>rd</code>）</td>
+</tr>
+<tr>
+<td><code>opcode[6:0]</code></td>
+<td>固定操作码（<code>0101011</code>）</td>
+<td>标识为R型扩展指令</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64位寄存器使用约定">64位寄存器使用约定 </h3>
+<h4 id="类型-索引模式">类型-索引模式 </h4>
+<p>用于通用向量操作指令（ld_v, movw_v, movd_v等）：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>R[reg][63:32] = 类型ID
+R[reg][31:0] = 寄存器索引
+
+类型ID定义：
+2 = SOR
+3 = NCR    4 = NVR    5 = NSR
+6 = NPR    7 = NTR    8 = VTR
+9 = RPR    10 = LPR   11 = RVR
+12 = RCR   13 = TVR
+</code></pre><h4 id="组合索引模式">组合索引模式 </h4>
+<p>用于累积计算指令（acch, acca, doth, dota等）：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>R[rs1][63:32] = WVR组索引或起始索引
+R[rs1][31:0] = SVR索引或脉冲位置
+R[rs2] = NCR索引或组索引（完整64位）
+</code></pre><h4 id="地址索引模式">地址索引模式 </h4>
+<p>用于加载/存储指令：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>R[rs1] = 64位内存基地址（不能截断为32位！）
+R[rs2] = 组索引或类型-索引组合（根据指令而定）
+</code></pre><hr>
+<h2 id="weight-shift机制">Weight Shift机制 </h2>
+<h3 id="概述-1">概述 </h3>
+<p>Weight shift是神经元电流计算中的关键参数，用于模拟神经元的泄露效应。所有电流计算类指令的结果都需要应用weight shift进行移位操作。为了正确处理有符号数并保留符号位，实现中使用乘法运算（乘以2的幂）替代传统的左移操作。</p>
+<h3 id="lpr寄存器结构">LPR寄存器结构 </h3>
+<h4 id="寄存器组成">寄存器组成 </h4>
+<ul>
+<li><strong>LPR[0]</strong>：抑制性神经元泄漏参数寄存器（32位）</li>
+<li><strong>LPR[1]</strong>：激活性（兴奋性）神经元泄漏参数寄存器（32位）</li>
+</ul>
+<h4 id="编码结构">编码结构 </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>位段分布：[31:30] [29:25] [24:20] [19:15] [14:10] [9:5] [4:0]
+字段：    00     weight_shift V_shift I_shift rnd_V_shift rnd_I_shift V_I_shift
+位宽：    2位    5位      5位     5位     5位         5位         5位
+
+其中：
+- V_I_shift: 电流到电压转换移位位数（[4:0]位）
+- rnd_I_shift: 电流泄漏随机移位位数（[9:5]位）
+- rnd_V_shift: 电压泄漏随机移位位数（[14:10]位）
+- I_shift: 电流泄漏移位位数（[19:15]位）
+- V_shift: 电压泄漏移位位数（[24:20]位）
+- weight_shift: 权重移位位数（[29:25]位）
+- 保留位: 必须为00（[31:30]位）
+</code></pre><h3 id="weight-shift提取方法">Weight Shift提取方法 </h3>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">// 获取weight_shift值的通用函数</span>
+<span class="token class-name">uint32_t</span> <span class="token function">get_weight_shift</span><span class="token punctuation">(</span><span class="token class-name">uint32_t</span> ncr_index<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// 步骤1：确定神经元类型</span>
+    <span class="token class-name">uint32_t</span> ntr_reg_index <span class="token operator">=</span> ncr_index <span class="token operator">/</span> <span class="token number">32</span><span class="token punctuation">;</span>    <span class="token comment">// NTR寄存器索引 (0-31)</span>
+    <span class="token class-name">uint32_t</span> ntr_bit_pos <span class="token operator">=</span> ncr_index <span class="token operator">%</span> <span class="token number">32</span><span class="token punctuation">;</span>      <span class="token comment">// NTR寄存器内位位置 (0-31)</span>
+    
+    <span class="token comment">// 步骤2：读取NTR对应位</span>
+    <span class="token class-name">uint32_t</span> neuron_type <span class="token operator">=</span> <span class="token punctuation">(</span>NTR<span class="token punctuation">[</span>ntr_reg_index<span class="token punctuation">]</span> <span class="token operator">&gt;&gt;</span> ntr_bit_pos<span class="token punctuation">)</span> <span class="token operator">&amp;</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    
+    <span class="token comment">// 步骤3：根据神经元类型选择LPR寄存器</span>
+    <span class="token class-name">uint32_t</span> lpr_reg <span class="token operator">=</span> <span class="token punctuation">(</span>neuron_type <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token operator">?</span> LPR<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">:</span> LPR<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    
+    <span class="token comment">// 步骤4：提取weight_shift值</span>
+    <span class="token class-name">uint32_t</span> weight_shift <span class="token operator">=</span> <span class="token punctuation">(</span>lpr_reg <span class="token operator">&gt;&gt;</span> <span class="token number">25</span><span class="token punctuation">)</span> <span class="token operator">&amp;</span> <span class="token number">0x1F</span><span class="token punctuation">;</span>  <span class="token comment">// 提取[29:25]位，共5位</span>
+    
+    <span class="token keyword keyword-return">return</span> weight_shift<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><h3 id="神经元类型与lpr选择">神经元类型与LPR选择 </h3>
+<table>
+<thead>
+<tr>
+<th>NTR位值</th>
+<th>神经元类型</th>
+<th>使用LPR寄存器</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>抑制性</td>
+<td>LPR[0]</td>
+<td>抑制性神经元泄漏参数</td>
+</tr>
+<tr>
+<td>1</td>
+<td>激活性（兴奋性）</td>
+<td>LPR[1]</td>
+<td>激活性神经元泄漏参数</td>
+</tr>
+</tbody>
+</table>
+<h3 id="在指令中的应用">在指令中的应用 </h3>
+<h4 id="weight-shift的应用方式">Weight Shift的应用方式 </h4>
+<p>在所有电流计算类指令中，计算结果都需要应用weight shift进行移位操作。 直接模拟硬件进行左移：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">// 通用的weight shift应用模式</span>
+<span class="token class-name">int32_t</span> computation_result <span class="token operator">=</span> <span class="token comment">/* 乘累加计算结果 */</span><span class="token punctuation">;</span>
+<span class="token class-name">uint32_t</span> weight_shift <span class="token operator">=</span> <span class="token function">get_weight_shift</span><span class="token punctuation">(</span>ncr_index<span class="token punctuation">)</span><span class="token punctuation">;</span>
+NCR<span class="token punctuation">[</span>ncr_index<span class="token punctuation">]</span> <span class="token operator">+=</span> computation_result <span class="token operator">&lt;&lt;</span> weight_shift<span class="token punctuation">;</span>
+</code></pre><p>这种实现方式的优势：</p>
+<ul>
+<li><strong>符号位保留</strong>：乘法运算自然保留有符号数的符号位</li>
+<li><strong>行为明确</strong>：避免了C标准中负数左移的未定义行为</li>
+<li><strong>语义清晰</strong>：更直观地表达了将结果放大2的幂次的数学含义</li>
+</ul>
+<h4 id="多ncr指令的特殊处理">多NCR指令的特殊处理 </h4>
+<p>对于同时操作多个NCR的指令，<strong>每个NCR必须单独计算weight_shift</strong>：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">// 多NCR指令的正确实现模式</span>
+<span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> ncr_count<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token class-name">uint32_t</span> ncr_idx <span class="token operator">=</span> base_ncr_idx <span class="token operator">+</span> i<span class="token punctuation">;</span>
+
+    <span class="token comment">// ✅ 正确：为每个NCR单独获取weight_shift</span>
+    <span class="token class-name">uint32_t</span> weight_shift <span class="token operator">=</span> <span class="token function">get_weight_shift</span><span class="token punctuation">(</span>ncr_idx<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// 应用weight_shift到当前NCR的计算结果（直接左移）</span>
+    <span class="token class-name">int64_t</span> shifted_result <span class="token operator">=</span> accumulator <span class="token operator">&lt;&lt;</span> weight_shift<span class="token punctuation">;</span>
+    NCR<span class="token punctuation">[</span>ncr_idx<span class="token punctuation">]</span> <span class="token operator">+=</span> <span class="token punctuation">(</span><span class="token class-name">int32_t</span><span class="token punctuation">)</span>shifted_result<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><hr>
+<h2 id="指令分类详解">指令分类详解 </h2>
+<h3 id="向量加载类指令">向量加载类指令 </h3>
+<p>向量加载类指令用于从内存加载数据到各种扩展寄存器，支持不同的数据宽度和目标寄存器类型。</p>
+<h4 id="1-lw_wv32b加载到权值向量寄存器">1. lw_wv（32b加载到权值向量寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>I型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>从内存加载32位数据到单个WVR</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct3=000</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 计算地址：<code>addr = R[rs1] + imm</code><br>2. 读取内存32位数据<br>3. 写入<code>R[rd]</code>索引的WVR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>WVR[R[rd]] = Mem[R[rs1] + imm]
+</code></pre><h4 id="2-ld_wv64b加载到权值向量寄存器">2. ld_wv（64b加载到权值向量寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>I型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>从内存加载64位数据到两个连续WVR</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct3=001</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 计算地址：<code>addr = R[rs1] + imm</code><br>2. 读取64位数据<br>3. 写入<code>2*R[rd]</code>和<code>2*R[rd]+1</code>索引的WVR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>WVR[2*R[rd] : 2*R[rd]+1] = Mem[R[rs1] + imm]
+</code></pre><h4 id="3-lw_sv32b加载到脉冲向量寄存器">3. lw_sv（32b加载到脉冲向量寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>I型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>从内存加载32位数据到单个SVR</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct3=010</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>同lw_wv，目标改为SVR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>SVR[R[rd]] = Mem[R[rs1] + imm]
+</code></pre><h4 id="4-ld_sv64b加载到脉冲向量寄存器">4. ld_sv（64b加载到脉冲向量寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>I型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>从内存加载64位数据到两个连续SVR</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct3=011</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>同ld_wv，目标改为SVR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>SVR[2*R[rd] : 2*R[rd]+1] = Mem[R[rs1] + imm]
+</code></pre><h4 id="5-ld_v64b加载到通用向量寄存器">5. ld_v（64b加载到通用向量寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>I型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>根据类型ID加载64位数据到相应扩展寄存器组</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct3=100</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解析<code>R[rd]</code>：type = R[rd][63:32], index = R[rd][31:0]<br>2. 计算地址：<code>addr = R[rs1] + imm</code><br>3. 根据type确定目标寄存器类型<br>4. 写入相应寄存器组</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>type = R[rd][63:32]
+index = R[rd][31:0]
+
+Case (type):
+    2: SOR[2*index : 2*index+1] = Mem[R[rs1] + imm]
+    3: NCR[2*index : 2*index+1] = Mem[R[rs1] + imm]
+    4: NVR[2*index : 2*index+1] = Mem[R[rs1] + imm]
+    5: NSR[8*index : 8*index+7] = Mem[R[rs1] + imm]
+    6: NPR[8*index : 8*index+7] = Mem[R[rs1] + imm]
+</code></pre><h4 id="6-la_wv512b加载到权值向量寄存器">6. la_wv（512b加载到权值向量寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>从SPM加载512位数据到16个连续WVR</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0000000</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从<code>R[rs1]</code>提取SPM地址（取低12位，范围0x000-0xFFF）<br>2. 解析<code>rs2</code>：低4位=组索引(0-7), hint=最高位，0或1<br>3. 从SPM加载512位数据到WVR[组索引<em>16 : 组索引</em>16+15]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>spm_addr = R[rs1] &amp; 0xFFF  // 提取12位SPM地址
+WVR[16*R[rs2[3:0]] : 16*R[rs2[3:0]]+15] = SPM[spm_addr]
+</code></pre><h4 id="7-la_sv512b加载到脉冲向量寄存器">7. la_sv（512b加载到脉冲向量寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>从SPM加载512位数据到16个连续SVR</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0010000</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从<code>R[rs1]</code>提取SPM地址（取低12位，范围0x000-0xFFF）<br>2. 解析<code>rs2</code>：低4位=组索引(0-1), hint=最高位，0或1<br>3. 从SPM加载512位数据到SVR[组索引<em>16 : 组索引</em>16+15]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>spm_addr = R[rs1] &amp; 0xFFF  // 提取12位SPM地址
+SVR[16*R[rs2[3:0]] : 16*R[rs2[3:0]]+15] = SPM[spm_addr]
+</code></pre><h4 id="8-la_v512b加载到通用扩展向量寄存器">8. la_v（512b加载到通用扩展向量寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>从SPM加载512位数据到多类型扩展寄存器组</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0100000</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从<code>R[rs1]</code>提取SPM地址（取低12位，范围0x000-0xFFF）<br>2. 解析<code>R[rs2]</code>：type = R[rs2][63:32], index = R[rs2][31:0]<br>3. 根据type确定目标寄存器类型和每组寄存器数量<br>4. 从SPM加载512位数据到目标寄存器组</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>type = R[rs2][63:32]
+index = R[rs2][31:0]
+spm_addr = R[rs1] &amp; 0xFFF  // 提取12位SPM地址
+
+Case (type):
+    3: NCR[16*index : 16*index+15] = SPM[spm_addr]
+    4: NVR[16*index : 16*index+15] = SPM[spm_addr]
+    5: NSR[64*index : 64*index+63] = SPM[spm_addr]
+    6: NPR[64*index : 64*index+63] = SPM[spm_addr]
+    13: TVR[16*index : 16*index+15] = SPM[spm_addr]
+</code></pre><hr>
+<h3 id="向量写回类指令">向量写回类指令 </h3>
+<p>向量写回类指令用于将扩展寄存器中的数据写回到内存，支持不同的数据宽度和源寄存器类型。</p>
+<h4 id="1-sw_v32b从向量寄存器存储">1. sw_v（32b从向量寄存器存储） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>S型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>根据类型ID将32位数据从扩展寄存器存储到内存</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct3=101</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解析<code>R[rs2]</code>：type = R[rs2][63:32], index = R[rs2][31:0]<br>2. 计算地址：<code>addr = R[rs1] + imm</code><br>3. 从相应寄存器读取32位数据<br>4. 写入内存</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>type = R[rs2][63:32]
+index = R[rs2][31:0]
+
+Mem[R[rs1] + imm] = 
+    SOR[index]                            // 当 type = 2, index = 0~31
+    或 NCR[index]                         // 当 type = 3, index = 0~1023
+    或 NVR[index]                         // 当 type = 4, index = 0~1023
+    或 NSR[index*4] ~ NSR[index*4+3]      // 当 type = 5, index = 0~255 (拼接4个8b NSR为32b)
+    或 NPR[index*4] ~ NPR[index*4+3]      // 当 type = 6, index = 0~255 (拼接4个8b NPR为32b)
+</code></pre><h4 id="2-sd_v64b从向量寄存器存储">2. sd_v（64b从向量寄存器存储） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>S型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>根据类型ID将64位数据从扩展寄存器组存储到内存</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct3=110</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解析<code>R[rs2]</code>：type = R[rs2][63:32], index = R[rs2][31:0]<br>2. 计算地址：<code>addr = R[rs1] + imm</code><br>3. 从相应寄存器组读取64位数据<br>4. 写入内存</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>type = R[rs2][63:32]
+index = R[rs2][31:0]
+
+Mem[R[rs1] + imm] = 
+    SOR[index*2] ~ SOR[index*2+1]          // 当 type = 2, index = 0~15 (2个SOR)
+    或 NCR[index*2] ~ NCR[index*2+1]       // 当 type = 3, index = 0~511 (2个NCR)
+    或 NVR[index*2] ~ NVR[index*2+1]       // 当 type = 4, index = 0~511 (2个NVR)
+    或 NSR[index*8] ~ NSR[index*8+7]       // 当 type = 5, index = 0~127 (8个8b NSR拼接为64b)
+    或 NPR[index*8] ~ NPR[index*8+7]       // 当 type = 6, index = 0~127 (8个8b NPR拼接为64b)
+</code></pre><h4 id="3-sa_v512b从向量寄存器组存储">3. sa_v（512b从向量寄存器组存储） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将512位数据从扩展寄存器组存储到SPM</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0001010</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解析<code>R[rs1]</code>：type = R[rs1][63:32], index = R[rs1][31:0]<br>2. 从<code>R[rs2]</code>提取SPM地址（取低12位，范围0x000-0xFFF）<br>3. 从相应寄存器组读取512位数据<br>4. 写入SPM</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>type = R[rs1][63:32]
+index = R[rs1][31:0]
+spm_addr = R[rs2] &amp; 0xFFF  // 提取12位SPM地址
+
+SPM[spm_addr] =
+    SOR[index*16] ~ SOR[index*16+15]          // 当 type = 2, index = 0~1 (16个SOR)
+    或 NCR[index*16] ~ NCR[index*16+15]       // 当 type = 3, index = 0~63 (16个NCR)
+    或 NVR[index*16] ~ NVR[index*16+15]       // 当 type = 4, index = 0~63 (16个NVR)
+    或 NSR[index*64] ~ NSR[index*64+63]       // 当 type = 5, index = 0~15 (64个NSR，每个8b，共512b)
+    或 NPR[index*64] ~ NPR[index*64+63]       // 当 type = 6, index = 0~15 (64个NPR，每个8b，共512b)
+</code></pre><hr>
+<h3 id="数据移动类指令">数据移动类指令 </h3>
+<p>数据移动类指令用于在不同寄存器之间传输数据，包括通用寄存器与扩展寄存器之间的双向数据传输。</p>
+<h4 id="1-movdd_v128bit移动至扩展向量寄存器组">1. movdd_v（128bit移动至扩展向量寄存器组） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将两个连续的通用寄存器（128位数据）移动到由索引指定的一组扩展寄存器中（如SOR, NCR, NVR, NSR, NPR, NTR）</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0100001</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从<code>R[rs1]</code>和<code>R[rs1+1]</code>中读取共128位数据<br>2. 根据<code>R[rs2]</code>的高位确定目标寄存器类型，低位确定组索引<br>3. 将128位数据写入到索引指定的一组（4个或16个）扩展寄存器中</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>// 目标为 SOR, NCR, NVR (4个/组)
+SOR/NCR/NVR/NTR[R[rs2]*4] ~ SOR/NCR/NVR/NTR[R[rs2]*4+3] = R[rs1] ~ R[rs1+1]
+
+// 目标为 NSR, NPR (16个/组)
+NSR/NPR[R[rs2]*16] ~ NSR/NPR[R[rs2]*16+15] = R[rs1] ~ R[rs1+1]
+
+// R[rs2][63:32] == 2, SOR
+// R[rs2][63:32] == 3, NCR
+// R[rs2][63:32] == 4, NVR
+// R[rs2][63:32] == 5, NSR
+// R[rs2][63:32] == 6, NPR
+// R[rs2][63:32] == 7, NTR
+</code></pre><h4 id="2-movdd_wv128bit移动至权值向量寄存器组">2. movdd_wv（128bit移动至权值向量寄存器组） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将两个连续的通用寄存器（128位数据）移动到由索引指定的一组权值向量寄存器（WVR）中</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0100010</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从<code>R[rs1]</code>和<code>R[rs1+1]</code>中读取共128位数据<br>2. 根据<code>R[rs2]</code>的低32位确定WVR组索引<br>3. 将128位数据写入到索引指定的一组（4个）WVR中</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>WVR[R[rs2]*4] ~ WVR[R[rs2]*4+3] = R[rs1] ~ R[rs1+1]
+</code></pre><h4 id="3-movdd_sv128bit移动至脉冲向量寄存器组">3. movdd_sv（128bit移动至脉冲向量寄存器组） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将两个连续的通用寄存器（128位数据）移动到由索引指定的一组脉冲向量寄存器（SVR）中</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0100011</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从<code>R[rs1]</code>和<code>R[rs1+1]</code>中读取共128位数据<br>2. 根据<code>R[rs2]</code>的低32位确定SVR组索引<br>3. 将128位数据写入到索引指定的一组（4个）SVR中</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>SVR[R[rs2]*4] ~ SVR[R[rs2]*4+3] = R[rs1] ~ R[rs1+1]
+</code></pre><h4 id="4-movw_v移动32b数据到扩展寄存器">4. movw_v（移动32b数据到扩展寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将rs1字段索引的通用寄存器中的低32位数据移动到rs2字段指定的扩展寄存器中。<strong>注意：支持类型2-13而非0-13</strong></td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0000001</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 读取rs1索引的通用寄存器，取其低32位数据<br>2. 解析rs2的值：高32位确定扩展寄存器类型，低32位确定具体索引<br>3. 将32位数据写入指定的扩展寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>根据 R[rs2][63:32] 的值选择目标寄存器：
+当值为 2：SOR[R[rs2][31:0]] = R[rs1][31:0]                    // SOR索引范围0-31
+当值为 3：NCR[R[rs2][31:0]] = R[rs1][31:0]                    // NCR索引范围0-1023
+当值为 4：NVR[R[rs2][31:0]] = R[rs1][31:0]                    // NVR索引范围0-1023
+当值为 5：NSR[R[rs2][31:0]*4] ~ NSR[R[rs2][31:0]*4+3] = R[rs1][31:0]  // NSR索引范围0-255（4个8b寄存器拼接为32b）
+当值为 6：NPR[R[rs2][31:0]*4] ~ NPR[R[rs2][31:0]*4+3] = R[rs1][31:0]  // NPR索引范围0-255（4个8b寄存器拼接为32b）
+当值为 7：NTR[R[rs2][31:0]] = R[rs1][31:0]                    // NTR索引范围0-31
+当值为 8：VTR[0] 或 VTR[1] = R[rs1][31:0]                    // VTR索引由rs2低32位决定（0或1）
+当值为 9：RPR[0] 或 RPR[1] = R[rs1][31:0]                    // RPR索引由rs2低32位决定（0或1）
+当值为10：LPR[0] 或 LPR[1] = R[rs1][31:0]                    // LPR索引由rs2低32位决定（0或1）
+当值为11：RVR[0] 或 RVR[1] = R[rs1][31:0]                    // RVR索引由rs2低32位决定（0或1）
+当值为12：RCR[0] 或 RCR[1] = R[rs1][31:0]                    // RCR索引由rs2低32位决定（0或1）
+当值为13：TVR[R[rs2][31:0]] = R[rs1][31:0]                   // TVR索引范围0-31
+</code></pre><h4 id="5-movd_v移动64b数据到扩展寄存器">5. movd_v（移动64b数据到扩展寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将rs1字段索引的通用寄存器中的64位数据移动到rs2字段指定的一组扩展寄存器中。支持多种扩展寄存器类型，包括SOR、NCR、NVR、NSR、NPR、NTR、VTR、RPR、LPR、RVR、RCR和TVR。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0010001</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 读取rs1索引的通用寄存器的64位数据<br>2. 解析rs2的值：高32位确定扩展寄存器类型，低32位确定组索引<br>3. 将64位数据写入指定的一组扩展寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>根据 R[rs2][63:32] 的值选择目标寄存器组：
+当值为 2：SOR[R[rs2][31:0]*2] ~ SOR[R[rs2][31:0]*2+1] = R[rs1]          // SOR组索引范围0-15（2个32b寄存器）
+当值为 3：NCR[R[rs2][31:0]*2] ~ NCR[R[rs2][31:0]*2+1] = R[rs1]          // NCR组索引范围0-511（2个32b寄存器）
+当值为 4：NVR[R[rs2][31:0]*2] ~ NVR[R[rs2][31:0]*2+1] = R[rs1]          // NVR组索引范围0-511（2个32b寄存器）
+当值为 5：NSR[R[rs2][31:0]*8] ~ NSR[R[rs2][31:0]*8+7] = R[rs1]          // NSR组索引范围0-127（8个8b寄存器拼接为64b）
+当值为 6：NPR[R[rs2][31:0]*8] ~ NPR[R[rs2][31:0]*8+7] = R[rs1]          // NPR组索引范围0-127（8个8b寄存器拼接为64b）
+当值为 7：NTR[R[rs2][31:0]*2] ~ NTR[R[rs2][31:0]*2+1] = R[rs1]          // NTR组索引范围0-15（2个32b寄存器）
+当值为 8：VTR[0] ~ VTR[1] = R[rs1]                              // 写入整个VTR组（2个32b寄存器）
+当值为 9：RPR[0] ~ RPR[1] = R[rs1]                              // 写入整个RPR组（2个32b寄存器）
+当值为10：LPR[0] ~ LPR[1] = R[rs1]                              // 写入整个LPR组（2个32b寄存器）
+当值为11：RVR[0] ~ RVR[1] = R[rs1]                              // 写入整个RVR组（2个32b寄存器）
+当值为12：RCR[0] ~ RCR[1] = R[rs1]                              // 写入整个RCR组（2个32b寄存器）
+当值为13：TVR[R[rs2][31:0]*2] ~ TVR[R[rs2][31:0]*2+1] = R[rs1]          // TVR组索引范围0-15（2个32b寄存器）
+</code></pre><h4 id="6-movd_g从扩展寄存器移动64b数据到通用寄存器">6. movd_g（从扩展寄存器移动64b数据到通用寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将rs1字段指定的扩展寄存器组中的64位数据移动到rd字段索引的通用寄存器中。支持从WVR、SVR、SOR、NCR、NVR、NSR、NPR、NTR、VTR、RPR、LPR、RVR、RCR和TVR读取数据。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=1000001</code>, <code>funct3=111</code>, <code>opcode=0101011</code>，<code>rd</code>字段指定目标通用寄存器</td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解析rs1的值：高32位确定扩展寄存器类型，低32位确定组索引<br>2. 从指定的扩展寄存器组读取64位数据<br>3. 将数据写入rd索引的通用寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>根据 R[rs1][63:32] 的值选择源寄存器组：
+当值为 0：R[rd] = WVR[R[rs1][31:0]*2] ~ WVR[R[rs1][31:0]*2+1]          // WVR组索引范围0-63（2个32b寄存器）
+当值为 1：R[rd] = SVR[R[rs1][31:0]*2] ~ SVR[R[rs1][31:0]*2+1]          // SVR组索引范围0-15（2个32b寄存器）
+当值为 2：R[rd] = SOR[R[rs1][31:0]*2] ~ SOR[R[rs1][31:0]*2+1]          // SOR组索引范围0-15（2个32b寄存器）
+当值为 3：R[rd] = NCR[R[rs1][31:0]*2] ~ NCR[R[rs1][31:0]*2+1]          // NCR组索引范围0-511（2个32b寄存器）
+当值为 4：R[rd] = NVR[R[rs1][31:0]*2] ~ NVR[R[rs1][31:0]*2+1]          // NVR组索引范围0-511（2个32b寄存器）
+当值为 5：R[rd] = NSR[R[rs1][31:0]*8] ~ NSR[R[rs1][31:0]*8+7]          // NSR组索引范围0-127（8个8b寄存器拼接为64b）
+当值为 6：R[rd] = NPR[R[rs1][31:0]*8] ~ NPR[R[rs1][31:0]*8+7]          // NPR组索引范围0-127（8个8b寄存器拼接为64b）
+当值为 7：R[rd] = NTR[R[rs1][31:0]*2] ~ NTR[R[rs1][31:0]*2+1]          // NTR组索引范围0-15（2个32b寄存器）
+当值为 8：R[rd] = VTR[0] ~ VTR[1]                              // 读取整个VTR组（2个32b寄存器）
+当值为 9：R[rd] = RPR[0] ~ RPR[1]                              // 读取整个RPR组（2个32b寄存器）
+当值为10：R[rd] = LPR[0] ~ LPR[1]                              // 读取整个LPR组（2个32b寄存器）
+当值为11：R[rd] = RVR[0] ~ RVR[1]                              // 读取整个RVR组（2个32b寄存器）
+当值为12：R[rd] = RCR[0] ~ RCR[1]                              // 读取整个RCR组（2个32b寄存器）
+当值为13：R[rd] = TVR[R[rs1][31:0]*2] ~ TVR[R[rs1][31:0]*2+1]          // TVR组索引范围0-15（2个32b寄存器）
+</code></pre><h4 id="7-movw_wv32b通用寄存器到权值向量寄存器移动">7. movw_wv（32b通用寄存器到权值向量寄存器移动） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将rs1字段索引的通用寄存器中的内容读出只用其低32位作为有效数据，移动到rs2字段索引的通用寄存器中存放的索引低32位取值0-127标识的1个WVR中</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0000010</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 读取rs1索引的通用寄存器的低32位数据<br>2. 从rs2索引的通用寄存器的低32位获取目标WVR索引（0-127）<br>3. 将32位数据写入指定的WVR寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>目标WVR索引 = R[rs2][31:0]  // 取值范围0-127
+
+// 将通用寄存器低32位写入单个WVR
+WVR[目标WVR索引] = R[rs1][31:0]
+</code></pre><p><strong>应用场景：</strong></p>
+<ul>
+<li><strong>权值初始化</strong>: 从通用寄存器快速加载单个权值到WVR</li>
+<li><strong>权值更新</strong>: 在线学习过程中更新单个权值寄存器</li>
+<li><strong>调试测试</strong>: 精确控制单个WVR的内容进行测试验证</li>
+</ul>
+<h4 id="8-movd_wv64b通用寄存器到权值向量寄存器组移动">8. movd_wv（64b通用寄存器到权值向量寄存器组移动） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将rs1字段索引的通用寄存器中的内容读出，移动到rs2字段索引的通用寄存器中存放的索引低32位取值0-63标识的1组（2个/组）WVR中</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0010010</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 读取rs1索引的通用寄存器的64位数据<br>2. 从rs2索引的通用寄存器的低32位获取目标WVR组索引（0-63）<br>3. 将64位数据写入指定的一组（2个）WVR寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>目标WVR组索引 = R[rs2][31:0]  // 取值范围0-63
+
+// 将通用寄存器64位写入一组（2个）WVR
+WVR[目标WVR组索引*2] = R[rs1][31:0]      // 低32位写入第一个WVR
+WVR[目标WVR组索引*2+1] = R[rs1][63:32]   // 高32位写入第二个WVR
+</code></pre><p><strong>应用场景：</strong></p>
+<ul>
+<li><strong>批量权值加载</strong>: 一次操作加载两个连续的权值寄存器</li>
+<li><strong>权值对更新</strong>: 同时更新相关联的权值对</li>
+<li><strong>高效初始化</strong>: 减少权值初始化的指令开销</li>
+</ul>
+<h4 id="9-movw_sv32b通用寄存器到脉冲向量寄存器移动">9. movw_sv（32b通用寄存器到脉冲向量寄存器移动） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将rs1字段索引的通用寄存器中的内容读出只用其低32位作为有效数据，移动到rs2字段索引的通用寄存器中存放的索引、低32位取值0-31标识的1个SVR中</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0000011</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 读取rs1索引的通用寄存器的低32位数据<br>2. 从rs2索引的通用寄存器的低32位获取目标SVR索引（0-31）<br>3. 将32位数据写入指定的SVR寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>目标SVR索引 = R[rs2][31:0]  // 取值范围0-31
+
+// 将通用寄存器低32位写入单个SVR
+SVR[目标SVR索引] = R[rs1][31:0]
+</code></pre><p><strong>应用场景：</strong></p>
+<ul>
+<li><strong>脉冲输入设置</strong>: 从通用寄存器加载脉冲模式到SVR</li>
+<li><strong>脉冲序列更新</strong>: 动态更新神经网络的输入脉冲</li>
+<li><strong>测试模式注入</strong>: 注入特定的脉冲模式进行测试</li>
+</ul>
+<h4 id="10-movd_sv64b通用寄存器到脉冲向量寄存器组移动">10. movd_sv（64b通用寄存器到脉冲向量寄存器组移动） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将rs1字段索引的通用寄存器中的内容读出，移动到rs2字段索引的通用寄存器中存放的索引、低32位取值0-15标识的1组（2个/组）SVR中</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0010011</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 读取rs1索引的通用寄存器的64位数据<br>2. 从rs2索引的通用寄存器的低32位获取目标SVR组索引（0-15）<br>3. 将64位数据写入指定的一组（2个）SVR寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>目标SVR组索引 = R[rs2][31:0]  // 取值范围0-15
+
+// 将通用寄存器64位写入一组（2个）SVR
+SVR[目标SVR组索引*2] = R[rs1][31:0]      // 低32位写入第一个SVR
+SVR[目标SVR组索引*2+1] = R[rs1][63:32]   // 高32位写入第二个SVR
+</code></pre><p><strong>应用场景：</strong></p>
+<ul>
+<li><strong>批量脉冲加载</strong>: 一次操作加载两个连续的脉冲向量寄存器</li>
+<li><strong>脉冲序列传输</strong>: 高效传输64位脉冲序列到SVR</li>
+<li><strong>并行输入设置</strong>: 为并行计算准备脉冲输入数据</li>
+</ul>
+<h4 id="11-movw_sosor到svr单个寄存器移动">11. movw_so（SOR到SVR单个寄存器移动） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将rs1字段索引的通用寄存器中存放的索引（0-31）标识的1个SOR中的内容读出，移动到rs2字段索引的通用寄存器中存放的索引（0-31）标识的1个SVR中</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0000100</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 读取rs1索引的通用寄存器的低32位作为SOR索引<br>2. 读取rs2索引的通用寄存器的低32位作为SVR索引<br>3. 将指定SOR寄存器的32位数据移动到指定SVR寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>SVR[R[rs2][31:0]] = SOR[R[rs1][31:0]]
+// R[rs1][31:0] 范围: 0-31 (SOR索引)
+// R[rs2][31:0] 范围: 0-31 (SVR索引)
+</code></pre><p><strong>应用场景：</strong></p>
+<ul>
+<li>局部脉冲路由：将特定神经元的脉冲输出定向传播到目标神经元</li>
+<li>选择性连接：实现稀疏连接网络中的精确脉冲传输</li>
+<li>脉冲调试：在开发和调试阶段进行单个脉冲的精确控制</li>
+<li>异步传播：支持异步脉冲传播模式，灵活控制时序</li>
+</ul>
+<h4 id="12-mova_sosor到svr全部移动">12. mova_so（SOR到SVR全部移动） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将SOR中的所有内容（32个32位寄存器）读出，移动到SVR中的对应位置</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0010100</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 逐个读取SOR[0]到SOR[31]的32位数据<br>2. 将这些数据依次写入SVR[0]到SVR[31]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>for (i = 0; i &lt; 32; i++) {
+    SVR[i] = SOR[i]
+}
+// 批量移动所有32个SOR寄存器到对应的32个SVR寄存器
+</code></pre><p><strong>应用场景：</strong></p>
+<ul>
+<li>时间步推进：神经网络计算中每个时间步结束时的全局脉冲状态同步</li>
+<li>层间传播：神经网络层与层之间的脉冲数据批量传输</li>
+<li>同步操作：确保所有神经元脉冲输出同时传播到下一阶段</li>
+<li>高性能计算：利用硬件并行性实现最高效的脉冲传播</li>
+</ul>
+<p><strong>性能特点：</strong></p>
+<ul>
+<li><strong>硬件加速</strong>：单指令完成32个寄存器的批量传输</li>
+<li><strong>高效传播</strong>：相比32次单独movw_so调用有显著性能优势</li>
+<li><strong>原子操作</strong>：保证所有脉冲数据同时传播，维持时序一致性</li>
+</ul>
+<hr>
+<h3 id="液体状态清零指令">液体状态清零指令 </h3>
+<p>液体状态清零指令用于清除各种扩展寄存器的内容，支持单个寄存器、寄存器组以及全部寄存器的清零操作。</p>
+<h4 id="1-clrs_ns清零单个神经元状态寄存器">1. clrs_ns（清零单个神经元状态寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>清零指定的单个NSR寄存器</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0001001</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从<code>R[rs2]</code>获取NSR索引（取值0-1023）<br>2. 将该NSR寄存器清零</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>index = R[rs2][31:0]  // 使用低32位作为索引
+NSR[index] = 0
+</code></pre><h4 id="2-clrg_ns清零神经元状态寄存器组">2. clrg_ns（清零神经元状态寄存器组） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>清零指定的NSR寄存器组（32个/组）</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0011001</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从<code>R[rs2]</code>获取NSR组索引（取值0-31）<br>2. 将该组32个NSR寄存器清零</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>group_index = R[rs2][31:0]
+for i in range(32):
+    NSR[group_index * 32 + i] = 0
+</code></pre><h4 id="3-clra_ns清零所有神经元状态寄存器">3. clra_ns（清零所有神经元状态寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>清零所有NSR寄存器（1024个）</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0101001</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 将所有NSR寄存器清零</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>for i in range(1024):
+    NSR[i] = 0
+</code></pre><h4 id="4-clra_v清零所有向量寄存器">4. clra_v（清零所有向量寄存器） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>清零所有NCR、NVR、NSR、NPR寄存器</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0111001</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 将所有神经元状态相关寄存器清零</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>for i in range(1024):
+    NCR[i] = 0
+    NVR[i] = 0
+    NSR[i] = 0
+    NPR[i] = 0
+</code></pre><hr>
+<h3 id="电流计算类指令">电流计算类指令 </h3>
+<p>电流计算类指令是RVNE指令集的核心，用于执行神经网络的权值-脉冲乘累加运算。这些指令支持不同精度和并行度的计算模式，都使用有符号数运算并应用weight shift进行结果调整。</p>
+<h4 id="数据类型说明-1">数据类型说明 </h4>
+<ul>
+<li><strong>权值数据</strong>：4位有符号数（范围-8到+7）或8位有符号数（范围-128到+127）</li>
+<li><strong>脉冲数据</strong>：1位二进制脉冲（取值0或1）</li>
+<li><strong>电流寄存器</strong>：32位有符号整数（范围-2<sup>31到2</sup>31-1）</li>
+<li><strong>计算结果</strong>：考虑有符号数的符号扩展和溢出处理，并应用weight_shift左移</li>
+</ul>
+<h4 id="1-accmw复用脉冲的横向电流累加">1. accmw（复用脉冲的横向电流累加） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>读取8组WVR（每组16个，共128个）中的权值（每个寄存器32位，包括8个4位有符号数）和rs1低32位指定的SVR组（128个1b脉冲），与rs2指定的NCR组（每组8个）进行矩阵横向乘累加计算，结果写回NCR。并行度为8，每路计算16个连续WVR（128个4位有符号权重）与128bit SVR相乘累加，复用脉冲SVR，每一路并行乘累加对应一个NCR。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0110101</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解码rs1：获取SVR组索引（低32位取值0-7，表示1组4个SVR，共128位）<br>2. 解码rs2：获取NCR组索引（低32位取值0-127，表示1组8个NCR）<br>3. 读取WVR权值（8个组，每组16个WVR，共128个WVR）<br>4. 读取SVR组的脉冲（128个1b）<br>5. 执行8路有符号乘累加计算，权值进行符号扩展后与脉冲相乘<br>6. 将累加结果（有符号32位）写回相应NCR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>对于 j = 0 到 7:
+    // 第j路读取WVR组j（16个连续的WVR）
+    对于 i = 0 到 127:
+        // 提取4位有符号权值并进行符号扩展
+        wvr_idx = j * 16 + i / 8  // WVR索引
+        weight_offset = (i % 8) * 4  // 权重在WVR中的位置
+        signed_weight = sign_extend_4bit(WVR[wvr_idx][weight_offset+3 : weight_offset])  // 4位有符号数扩展为32位
+
+        // 读取对应的脉冲
+        pulse = SVR[R[rs1]*4 + i//32][i%32]
+
+        // 有符号乘累加计算（直接左移）
+        NCR[R[rs2]*8 + j] += (signed_weight * pulse) &lt;&lt; weight_shift
+</code></pre><h4 id="2-accae8b精度的纵向电流累加">2. accae（8b精度的纵向电流累加） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>读取rs1指定的WVR组（128个8位有符号权值）和SVR组（128个1b脉冲），与rs2指定的单个NCR进行乘累加计算，结果写回NCR。不复用SVR，每个8位有符号权值对应一个脉冲，一对一计算。并行度为128，权值位宽8位有符号数。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=1000101</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解码rs1：高32位指定WVR组索引（取值0-3，表示1组32个WVR，共128个8位有符号权值），低32位指定SVR组索引（取值0-7，表示1组4个SVR，共128个1b脉冲）<br>2. 解码rs2：获取单个NCR索引（取值0-1023）<br>3. 读取WVR组的权值（128个8位有符号数，来自32个WVR寄存器）<br>4. 读取SVR组的脉冲（128个1b，来自4个SVR寄存器）<br>5. 执行128路并行有符号乘累加计算（每个8位有符号权值对应一个脉冲）<br>6. 将累加结果（有符号32位）写回单个NCR寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>// 提取8位有符号权值（已经是完整的8位有符号数）
+signed_weight_8bit = WVR[R[rs1][63:32]*32 + i//4][(i%4)*8+7 : (i%4)*8]  // 8位有符号数，范围-128到+127
+
+// 有符号乘累加计算（直接左移）
+NCR[R[rs2]][31:0] = NCR[R[rs2]][31:0] +
+    (∑_{i=0}^{127} (signed_weight_8bit * SVR[R[rs1][31:0]*4 + i//32][i%32])) &lt;&lt; weight_shift
+</code></pre><h4 id="3-accmwe8b精度的复用脉冲纵向电流累加">3. accmwe（8b精度的复用脉冲纵向电流累加） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>读取所有WVR（128个）中的权值（8位有符号数/个）和rs1指定的SVR组（64个1b脉冲），与rs2指定的NCR组（8个神经元）进行乘累加计算，结果写回NCR。相比accmw，权重位宽从4位有符号数升级到8位有符号数，因此处理的数据量从128减少到64。并行度为8套64，权值位宽8位有符号数，复用脉冲。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=1010101</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解码rs1：获取SVR组索引（低32位取值0-15，表示1组2个SVR，共64位）<br>2. 解码rs2：获取NCR组索引（低32位取值0-127，表示1组8个NCR）<br>3. 读取所有WVR的权值（每路64个8位有符号数，一共8路，每个WVR存储4个8位有符号权重）<br>4. 读取SVR组的脉冲（64个1b）<br>5. 执行8个神经元的有符号乘累加计算（每个神经元处理64个8位有符号权重-脉冲对）<br>6. 将累加结果（有符号32位）写回NCR组</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>对于 j = 0 到 7:
+    wvr_base = j * 16   // 每个神经元使用16个连续的WVR
+    svr_base = j * 2    // 每个神经元使用2个连续的SVR
+    
+    累加结果 = 0
+    对于 i = 0 到 63:
+        // 提取8位有符号权值（按行读取）
+        wvr_idx = wvr_base + i // 4      // 确定使用哪个WVR (每个WVR存4个8位权重)
+        weight_pos = i % 4                // WVR内的权重位置 (0-3)
+        signed_weight_8bit = WVR[wvr_idx][weight_pos*8+7 : weight_pos*8]  // 8位有符号数，范围-128到+127
+        
+        // 读取对应的脉冲（按行读取）
+        svr_idx = svr_base + i // 32     // 确定使用哪个SVR
+        spike_pos = i % 32                // SVR内的脉冲位位置
+        脉冲 = SVR[svr_idx][spike_pos]
+        
+        累加结果 += signed_weight_8bit * 脉冲
+    
+    // 有符号乘累加计算（直接左移）
+    NCR[R[rs2]*8 + j][31:0] = NCR[R[rs2]*8 + j][31:0] + (累加结果 &lt;&lt; weight_shift)
+</code></pre><h4 id="4-dotae8b精度的横向电流累加">4. dotae（8b精度的横向电流累加） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>读取rs1指定的WVR组（128个8位有符号权值）和单个脉冲（由rs1低32位指定SVR中的1位），单个脉冲广播与128个8位有符号权值分别相乘，结果写回rs2指定的NCR组（128个神经元）。脉冲广播计算模式：1个脉冲对应128个8位有符号权值，产生128个输出。并行度为128，权值位宽8位有符号数。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0100110</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解码rs1：高32位指定WVR组索引（取值0-3，表示1组32个WVR，共128个8位有符号权值），低32位指定脉冲位置（取值0-1023，索引SVR中的某1位脉冲，0表示SVR[0]的最低位，1023表示SVR[31]的最高位）<br>2. 解码rs2：获取NCR组索引（取值0-7，表示1组128个NCR）<br>3. 读取WVR组的权值（128个8位有符号数）<br>4. 读取指定位置的单个脉冲（1b）<br>5. 执行128个神经元的有符号乘累加计算（单个脉冲广播与每个8位有符号权值相乘）<br>6. 将128个累加结果（有符号32位）分别写回对应的NCR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>脉冲位位置 = R[rs1][31:0]
+脉冲值 = SVR[脉冲位位置 // 32][脉冲位位置 % 32]
+
+对于 k = 0 到 127:
+    // 提取8位有符号权值
+    signed_weight_8bit = WVR[R[rs1][63:32]*32 + k//4][(k%4)*8+7 : (k%4)*8]  // 8位有符号数，范围-128到+127
+    
+    // 有符号乘累加计算（单个脉冲广播，使用乘法保留符号位）
+    NCR[R[rs2]*128 + k][31:0] = NCR[R[rs2]*128 + k][31:0] +
+        (signed_weight_8bit * 脉冲值) &lt;&lt; weight_shift
+</code></pre><h4 id="5-accxc全连接交叉纵向电流累加">5. accxc（全连接交叉纵向电流累加） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>读取所有WVR（128个）中的权值并分成4组每组256个4位有符号权值、所有SVR（32个）中的脉冲并分成4组每组256个1bit脉冲，与rs1字段索引的通用寄存器中存放的值作为索引index（取值0-63）对应的1组（16个/组）NCR寄存器进行全连接的交叉纵向乘累加计算，结果写回index索引的NCR组。并行度为256，实现4×4交叉计算模式。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=1100101</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解码rs1：获取NCR组索引（低32位取值0-63，表示1组16个NCR）<br>2. 读取所有WVR的权值（1024个4位有符号数），分成4组，每组256个4位有符号权值<br>3. 读取所有SVR的脉冲（1024个1b），分成4组，每组256个脉冲<br>4. 执行全连接交叉纵向有符号乘累加计算：4组4位有符号权值分别与4组脉冲交叉计算，产生16个神经元结果<br>5. 将16个累加结果（有符号32位）写回rs1索引的NCR组</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式（按行读取）：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>// 16个神经元，每个神经元对应一组权重和一组脉冲
+// 4×4 交叉计算：4组权重 × 4组脉冲 = 16个神经元
+
+对于 s_group = 0 到 3:  // 脉冲组索引
+    对于 w_group = 0 到 3:  // 权值组索引
+        neuron_idx = s_group * 4 + w_group
+        累加结果 = 0
+        
+        对于 k = 0 到 255:  // 256个权重-脉冲对
+            // 按行读取权重（每组256个4位权重存储在32个连续WVR中）
+            wvr_base = w_group * 32           // 权重组基址
+            wvr_idx = wvr_base + k // 8       // 每个WVR存8个4位权重
+            weight_pos = k % 8                // WVR内的权重位置
+            权重 = sign_extend_4bit(WVR[wvr_idx][weight_pos*4+3 : weight_pos*4])
+            
+            // 按行读取脉冲（每组256个脉冲存储在8个连续SVR中）
+            svr_base = s_group * 8            // 脉冲组基址
+            svr_idx = svr_base + k // 32      // 每个SVR存32个脉冲
+            spike_pos = k % 32                // SVR内的脉冲位位置
+            脉冲 = SVR[svr_idx][spike_pos]
+            
+            累加结果 += 权重 * 脉冲
+        
+        // 有符号乘累加计算（直接左移）
+        NCR[R[rs1]*16 + neuron_idx][31:0] = NCR[R[rs1]*16 + neuron_idx][31:0] +
+            (累加结果 &lt;&lt; weight_shift)
+</code></pre><h4 id="6-acce权值向量乘累加">6. acce（权值向量乘累加） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>从rs1高32位索引的WVR组（16个）中读取64个8位有符号权值作为Y行向量，从rs1低32位索引的SVR组（2个）中读取64个1b脉冲作为V<sup>T列向量，执行乘累加计算Y×V</sup>T，结果写回rs2索引的单个NCR寄存器。实现WVR权值与脉冲的8位有符号向量乘累加运算。并行度为64，权值位宽8位有符号数。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0111100</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解码rs1：高32位获取WVR组索引（取值0-7，表示1组16个WVR），低32位获取SVR组索引（取值0-15，表示1组2个SVR，共64个1b脉冲）<br>2. 解码rs2：获取目标NCR索引（取值0-1023）<br>3. 从WVR组中读取64个8位有符号权值（来自16个WVR寄存器，每个WVR提供4个8位有符号权值）<br>4. 从SVR组中读取64个1b脉冲（来自2个SVR寄存器）<br>5. 执行64路并行有符号乘累加计算（8位有符号权值向量与脉冲向量点积）<br>6. 将累加结果（有符号32位）写回目标NCR寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>WVR组索引 = R[rs1][63:32]
+SVR组索引 = R[rs1][31:0]
+目标NCR索引 = R[rs2][31:0]
+
+// 从WVR组中提取64个8位有符号权值（Y行向量）
+权值向量Y[k] = WVR[WVR组索引*16 + k//4][(k%4)*8+7 : (k%4)*8]  (k=0到63，8位有符号数，范围-128到+127)
+
+// 从SVR组中提取64个1b脉冲（V^T列向量）  
+脉冲向量V[k] = SVR[SVR组索引*2 + k//32][k%32]  (k=0到63)
+
+// 执行有符号乘累加计算（直接左移）
+NCR[目标NCR索引][31:0] = NCR[目标NCR索引][31:0] +
+    (∑_{k=0}^{63} (权值向量Y[k] * 脉冲向量V[k])) &lt;&lt; weight_shift
+</code></pre><h4 id="7-accmse权值矩阵乘累加">7. accmse（权值矩阵乘累加） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>从rs1高32位索引的WVR组（16个）中读取64个8位有符号权值作为Y行向量，从所有SVR（32个）中读取1024个1b脉冲作为V<sup>T的16个列向量（每列64个脉冲），执行乘累加计算Y×V</sup>T，结果写回rs2索引的NCR组（16个）。实现单个8位有符号权值向量与多个脉冲向量的矩阵乘累加运算。并行度为16×64=1024，权值位宽8位有符号数，复用权值向量。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0101100</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解码rs1：高32位获取权值WVR组索引（取值0-7，表示1组16个WVR）<br>2. 解码rs2：获取目标NCR组索引（取值0-63，表示1组16个NCR）<br>3. 从权值WVR组中读取64个8位有符号权值（来自16个WVR寄存器，每个WVR提供4个8位有符号权值）<br>4. 从所有SVR中读取1024个1b脉冲，组织为16个列向量，每列64个脉冲<br>5. 执行16组并行有符号乘累加计算（1个8位有符号权值向量分别与16个脉冲列向量计算）<br>6. 将16个累加结果（有符号32位）分别写回目标NCR组的对应寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>权值WVR组索引 = R[rs1][63:32]
+目标NCR组索引 = R[rs2][31:0]
+
+// 从权值WVR组中提取64个8位有符号权值（Y行向量，复用于所有计算）
+权值向量Y[k] = WVR[权值WVR组索引*16 + k//4][(k%4)*8+7 : (k%4)*8]  (k=0到63，8位有符号数，范围-128到+127)
+
+// 对于每个脉冲列向量（共16列）
+对于 col = 0 到 15:
+    // 从SVR中提取第col列的64个1b脉冲（V^T的第col列）
+    脉冲列向量V_col[k] = SVR[col*2 + k//32][k%32]  (k=0到63)
+    
+    // 执行有符号乘累加计算：Y × V_col（直接左移）
+    NCR[目标NCR组索引*16 + col][31:0] = NCR[目标NCR组索引*16 + col][31:0] +
+        (∑_{k=0}^{63} (权值向量Y[k] * 脉冲列向量V_col[k])) &lt;&lt; weight_shift
+</code></pre><h4 id="8-sdot脉冲点积与popcount计算">8. sdot（脉冲点积与popcount计算） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>读取固定的SVR[0:15]中的512个1b脉冲作为Q行向量、SVR[16:31]中的512个1b脉冲作为K列向量，执行逐位与（AND）和popcount计算，并将结果写回rs1字段索引的通用寄存器指定的WVR寄存器的特定8位段中。实现脉冲向量间的相似度计算，通过popcount统计匹配的脉冲位数。并行度为16×32=512，输出位宽8b。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0001100</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解码rs1：高位[8:2]获取目标WVR索引（取值0-127），低位[1:0]获取WVR内8位段索引（取值0-3）<br>2. 读取SVR[0:15]的脉冲数据（512个1b），作为Q行向量<br>3. 读取SVR[16:31]的脉冲数据（512个1b），作为K列向量<br>4. 执行16轮并行逐位与计算（每轮处理32位）<br>5. 对每轮的与运算结果进行popcount操作，统计1的个数<br>6. 累加所有popcount结果，写入目标WVR的指定8位段</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>目标WVR索引 = R[rs1][8:2]
+WVR段索引 = R[rs1][1:0]
+
+// 读取Q向量（SVR[0:15]的512个脉冲）
+Q向量[i*32+j] = SVR[i][j]  (i=0到15, j=0到31)
+
+// 读取K向量（SVR[16:31]的512个脉冲）  
+K向量[i*32+j] = SVR[i+16][j]  (i=0到15, j=0到31)
+
+// 执行逐位与和popcount计算
+总计数 = 0
+对于 i = 0 到 15:
+    // 32位逐位与运算
+    与结果 = SVR[i][31:0] &amp; SVR[i+16][31:0]
+    
+    // popcount：统计与结果中1的个数
+    计数 = popcount(与结果)
+    
+    // 累加到总计数
+    总计数 += 计数
+
+// 写回WVR的指定8位段
+WVR[目标WVR索引][(WVR段索引+1)*8-1 : WVR段索引*8] = 总计数[7:0]
+</code></pre><h4 id="9-acch半精度累积计算">9. acch（半精度累积计算） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>使用4位权重进行32路并行乘累加，复用一组SVR</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0000101</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解析<code>R[rs1]</code>：wvr_group = R[rs1][63:32] (0-31), svr_index = R[rs1][31:0] (0-31)<br>2. 从<code>R[rs2]</code>获取NCR索引 (0-1023)<br>3. 读取WVR组的权值（4个WVR，32个4bit权重）<br>4. 读取SVR的脉冲（32个1bit）<br>5. 执行乘累加运算并左移权重移位量<br>6. 结果累加到NCR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>wvr_group = R[rs1][63:32]  // WVR组索引 (0-31)
+svr_index = R[rs1][31:0]   // SVR索引 (0-31)
+ncr_index = R[rs2]         // NCR索引 (0-1023)
+
+// 读取权重和脉冲
+weights[32] = {WVR[wvr_group*4 + i//8][(i%8)*4+3 : (i%8)*4] | i=0到31}
+spikes[32] = {SVR[svr_index][j] | j=0到31}
+
+// 累积计算
+result = 0
+for i in range(32):
+    result += weights[i] * spikes[i]
+
+// 应用权重移位（直接左移）
+weight_shift = get_weight_shift(ncr_index)
+NCR[ncr_index] += result &lt;&lt; weight_shift
+</code></pre><h4 id="10-acca全精度累积计算">10. acca（全精度累积计算） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>使用完整32位权重进行128路并行乘累加</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0010101</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解析<code>R[rs1]</code>：wvr_group = R[rs1][63:32] (0-7), svr_group = R[rs1][31:0] (0-7)<br>2. 从<code>R[rs2]</code>获取NCR索引 (0-1023)<br>3. 读取WVR组的权值（16个WVR，128个32bit权重）<br>4. 读取SVR组的脉冲（4个SVR，128个1bit）<br>5. 执行乘累加运算<br>6. 结果累加到NCR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>wvr_group = R[rs1][63:32]  // WVR组索引 (0-7)
+svr_group = R[rs1][31:0]   // SVR组索引 (0-7)
+ncr_index = R[rs2]         // NCR索引 (0-1023)
+
+// 读取权重和脉冲（128路）
+result = 0
+for i in range(128):
+    weight = WVR[wvr_group * 16 + i//8][((i%8)*4+3) : (i%8)*4]  // 4位权重
+    spike = SVR[svr_group * 4 + i//32][i%32]                    // 1位脉冲
+    result += weight * spike
+
+// 应用权重移位（直接左移）
+weight_shift = get_weight_shift(ncr_index)
+NCR[ncr_index] += result &lt;&lt; weight_shift
+</code></pre><h4 id="11-accm矩阵模式累积计算">11. accm（矩阵模式累积计算） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>使用所有WVR和SVR进行8个神经元的并行累积</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0100101</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从<code>R[rs2]</code>获取NCR组索引 (0-127，表示8个NCR的组)<br>2. 读取所有WVR（128个）和SVR（32个）<br>3. 为8个神经元并行执行累积计算<br>4. 结果写回NCR组</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>ncr_group = R[rs2][31:0]  // NCR组索引 (0-127)
+
+// 为8个神经元并行计算
+for neuron in range(8):
+    result = 0
+    wvr_base = neuron * 16  // 每个神经元使用16个连续的WVR
+    svr_base = neuron * 4   // 每个神经元使用4个连续的SVR
+
+    for i in range(128):  // 128个突触
+        wvr_idx = wvr_base + i // 8      // 确定使用哪个WVR (每个WVR存8个权重)
+        weight_pos = i % 8                // WVR内的权重位置 (0-7)
+        weight = WVR[wvr_idx][(weight_pos*4+3) : (weight_pos*4)]  // 取4位权重
+
+        svr_idx = svr_base + i // 32     // 确定使用哪个SVR (每个SVR存32个脉冲)
+        spike_pos = i % 32                // SVR内的脉冲位位置
+        spike = SVR[svr_idx][spike_pos]  // 取脉冲位
+
+        result += weight * spike
+
+    // 应用权重移位（直接左移）
+    weight_shift = get_weight_shift(ncr_group * 8 + neuron)
+    NCR[ncr_group * 8 + neuron] += result &lt;&lt; weight_shift
+</code></pre><h4 id="12-doth半精度点积计算">12. doth（半精度点积计算） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>单个脉冲与32个权重的广播乘法，产生32个神经元输出</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0000110</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解析<code>R[rs1]</code>：wvr_group = R[rs1][63:32] (0-31), spike_pos = R[rs1][31:0] (0-1023)<br>2. 从<code>R[rs2]</code>获取NCR组索引 (0-31，表示32个NCR的组)<br>3. 计算脉冲位置并读取单个脉冲<br>4. 读取WVR组的权值（4个WVR，32个4bit权重）<br>5. 单个脉冲与32个权重广播相乘<br>6. 结果写回32个NCR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>wvr_group = R[rs1][63:32]  // WVR组索引 (0-31)
+spike_pos = R[rs1][31:0]   // 脉冲位置 (0-1023)
+ncr_group = R[rs2][31:0]   // NCR组索引 (0-31)
+
+// 获取单个脉冲
+spike = SVR[spike_pos // 32][spike_pos % 32]
+
+// 32路广播计算
+for i in range(32):
+    weight = WVR[wvr_group * 4 + i//8][(i%8)*4+3 : (i%8)*4]
+    result = weight * spike
+
+    // 应用权重移位（直接左移）
+    weight_shift = get_weight_shift(ncr_group * 32 + i)
+    NCR[ncr_group * 32 + i] += result &lt;&lt; weight_shift
+</code></pre><h4 id="13-dota全精度点积计算">13. dota（全精度点积计算） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>单个脉冲与128个权重的广播乘法，产生128个神经元输出</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0010110</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解析<code>R[rs1]</code>：wvr_group = R[rs1][63:32] (0-7), spike_pos = R[rs1][31:0] (0-1023)<br>2. 从<code>R[rs2]</code>获取NCR组索引 (0-7，表示128个NCR的组)<br>3. 计算脉冲位置并读取单个脉冲<br>4. 读取WVR组的权值（16个WVR，128个4bit权重）<br>5. 单个脉冲与128个权重广播相乘<br>6. 结果写回128个NCR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>wvr_group = R[rs1][63:32]  // WVR组索引 (0-7)
+spike_pos = R[rs1][31:0]   // 脉冲位置 (0-1023)
+ncr_group = R[rs2][31:0]   // NCR组索引 (0-7)
+
+// 获取单个脉冲
+spike = SVR[spike_pos // 32][spike_pos % 32]
+
+// 128路广播计算
+for i in range(128):
+    weight = WVR[wvr_group * 16 + i//8][(i%8)*4+3 : (i%8)*4]
+    result = weight * spike
+
+    // 应用权重移位（直接左移）
+    weight_shift = get_weight_shift(ncr_group * 128 + i)
+    NCR[ncr_group * 128 + i] += result &lt;&lt; weight_shift
+</code></pre><hr>
+<h3 id="状态更新类指令">状态更新类指令 </h3>
+<p>状态更新类指令实现了基于LIF（Leaky Integrate-and-Fire）神经元模型的完整状态更新，包括电流泄漏、电压积分、阈值比较、脉冲生成和状态复位。</p>
+<h4 id="sor寄存器写入特性">SOR寄存器写入特性 </h4>
+<p><strong>重要说明</strong>：所有神经元状态更新类指令（upds、updg、upda）在处理SOR（脉冲输出寄存器）时采用<strong>只写不读</strong>的策略：</p>
+<ul>
+<li><strong>upds</strong>：直接写入单个脉冲位到SOR，不需要读取原有值</li>
+<li><strong>updg</strong>：计算32个神经元的脉冲输出后，直接写入完整的32位值到对应的SOR寄存器</li>
+<li><strong>upda</strong>：为每个SOR寄存器独立计算32个神经元的脉冲输出，然后直接写入完整的32位值</li>
+</ul>
+<p>这种设计确保了：</p>
+<ol>
+<li>SOR寄存器可以被实现为写入专用端口，提高硬件效率</li>
+<li>避免了读-改-写操作带来的潜在竞态条件</li>
+<li>简化了硬件实现，减少了数据依赖</li>
+</ol>
+<h4 id="lif神经元模型参数">LIF神经元模型参数 </h4>
+<p>神经元状态由以下寄存器组成：</p>
+<ul>
+<li><strong>NCR（神经元电流寄存器）</strong>: 32位有符号整数，范围-2<sup>31到2</sup>31-1</li>
+<li><strong>NVR（神经元电压寄存器）</strong>: 32位有符号整数，范围-2<sup>31到2</sup>31-1</li>
+<li><strong>NSR（神经元状态寄存器）</strong>: 8位状态值，脉冲计数器</li>
+<li><strong>NPR（神经元不应期寄存器）</strong>: 8位不应期计数器</li>
+<li><strong>SOR（脉冲输出寄存器）</strong>: 32位脉冲输出，每位表示一个神经元的脉冲状态</li>
+</ul>
+<p>神经元参数寄存器：</p>
+<ul>
+<li><strong>NTR（神经元类型寄存器）</strong>: 32位×32个，每位标识神经元类型（0=抑制型，1=激活型）</li>
+<li><strong>VTR（电压阈值寄存器）</strong>: VTR[0]=抑制型阈值，VTR[1]=激活型阈值</li>
+<li><strong>RPR（不应期参数寄存器）</strong>: RPR[0]=抑制型不应期，RPR[1]=激活型不应期</li>
+<li><strong>RVR（复位电压寄存器）</strong>: RVR[0]=抑制型复位电压，RVR[1]=激活型复位电压</li>
+<li><strong>RCR（复位电流寄存器）</strong>: RCR[0]=抑制型复位电流，RCR[1]=激活型复位电流</li>
+<li><strong>LPR（泄漏参数寄存器）</strong>: LPR[0]=抑制型泄漏参数，LPR[1]=激活型泄漏参数</li>
+</ul>
+<h4 id="硬件流水线实现架构">硬件流水线实现架构 </h4>
+<p>所有神经元状态更新指令（upds、updg、upda）共享相同的<strong>2级流水线硬件架构</strong>：</p>
+<p><strong>流水线级别说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>流水线级</th>
+<th>模块名称</th>
+<th>主要功能</th>
+<th>关键特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>第1级</strong></td>
+<td>leaky_iv</td>
+<td>• 电流泄漏计算<br>• 条件电压更新<br>• 不应期递减</td>
+<td>• 电流泄漏始终执行<br>• period&gt;0时电压保持不变<br>• period在此级递减</td>
+</tr>
+<tr>
+<td><strong>第2级</strong></td>
+<td>spike_gen</td>
+<td>• 阈值比较<br>• 脉冲生成<br>• 状态复位</td>
+<td>• 使用第1级递减后的period<br>• 直接写入SOR<br>• 条件状态复位</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键时序特性：</strong></p>
+<ol>
+<li><strong>不应期处理顺序</strong>：硬件先在第1级递减period，然后在第2级使用递减后的值判断</li>
+<li><strong>临界情况处理</strong>：当period=1时，第1级递减为0，第2级在<strong>同一时钟周期</strong>内进行阈值检查</li>
+<li><strong>并行执行</strong>：两级流水线在单个时钟周期内完成，实现高吞吐量</li>
+<li><strong>数据流向</strong>：第1级的输出直接传递给第2级，无需中间缓存</li>
+</ol>
+<p><strong>与软件实现的差异：</strong></p>
+<ul>
+<li><strong>硬件</strong>：先递减period，再判断是否进行阈值比较（递减-判断顺序）</li>
+<li><strong>软件直观实现</strong>：可能先判断period，再递减（判断-递减顺序）</li>
+<li><strong>影响</strong>：硬件实现使不应期实际缩短一个周期，period=1时立即可以发放脉冲</li>
+</ul>
+<h4 id="1-upds单个神经元状态更新">1. upds（单个神经元状态更新） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>更新单个神经元的完整状态，执行LIF神经元模型计算，包括电流泄漏、电压积分、阈值比较、脉冲生成和状态复位。采用2级硬件流水线架构，在单个时钟周期内完成。<strong>重要：在Stage 2开始前无条件清除对应SOR位，然后根据脉冲生成结果可能重新设置该位</strong></td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0000111</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从rs1获取神经元索引（0-1023），同时作为脉冲输出位索引<br>2. 读取神经元状态（NCR、NVR、NSR、NPR）<br>3. 根据NTR确定神经元类型并获取参数<br>4. 执行2级流水线LIF模型计算<br>5. Stage 2开始前无条件清除对应SOR位<br>6. 根据脉冲生成结果更新神经元状态，若产生脉冲则设置SOR位</td>
+</tr>
+</tbody>
+</table>
+<p><strong>硬件流水线架构说明：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>流水线第1级（leaky_iv模块）：
+- 始终执行电流泄漏计算：I_new = I_old - ((I_old &gt;&gt; I_shift) &gt;&gt; rnd_I_shift)
+- 条件执行电压更新：
+  * 若period == 0：V_new = V_old + (I_old &gt;&gt; V_I_shift) - ((V_old &gt;&gt; V_shift) &gt;&gt; rnd_V_shift)
+  * 若period &gt; 0：V_new = V_old（电压保持不变），period递减为period - 1
+
+流水线第2级（spike_gen模块）：
+- 使用第1级输出的period和voltage值进行阈值比较
+- 关键行为：当原始period=1时，第1级递减为0，但电压保持为V_old，通常不会触发脉冲
+- 脉冲生成条件：(period_after_stage1 == 0) &amp;&amp; (V_after_stage1 &gt; Vth)
+</code></pre><p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">// 神经元索引和脉冲输出位置</span>
+neuron_idx <span class="token operator">=</span> R<span class="token punctuation">[</span>rs1<span class="token punctuation">]</span> <span class="token operator">&amp;</span> <span class="token number">0x3FF</span><span class="token punctuation">;</span>  <span class="token comment">// 取值范围0-1023</span>
+spike_idx <span class="token operator">=</span> neuron_idx<span class="token punctuation">;</span>       <span class="token comment">// 脉冲输出位索引与神经元索引相同</span>
+
+<span class="token comment">// 读取当前神经元状态</span>
+I_old <span class="token operator">=</span> NCR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span><span class="token punctuation">;</span>      <span class="token comment">// 当前电流</span>
+V_old <span class="token operator">=</span> NVR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span><span class="token punctuation">;</span>      <span class="token comment">// 当前电压</span>
+period <span class="token operator">=</span> NPR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span><span class="token punctuation">;</span>     <span class="token comment">// 不应期计数器</span>
+
+<span class="token comment">// 确定神经元类型</span>
+neuron_type <span class="token operator">=</span> NTR<span class="token punctuation">[</span>neuron_idx <span class="token operator">/</span> <span class="token number">32</span><span class="token punctuation">]</span> <span class="token operator">&gt;&gt;</span> <span class="token punctuation">(</span>neuron_idx <span class="token operator">%</span> <span class="token number">32</span><span class="token punctuation">)</span> <span class="token operator">&amp;</span> <span class="token number">1</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 获取神经元参数（基于类型）</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>neuron_type <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>  <span class="token comment">// 激活型神经元</span>
+    Vth <span class="token operator">=</span> VTR<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    R_period <span class="token operator">=</span> RPR<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    I_reset <span class="token operator">=</span> RCR<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    V_reset <span class="token operator">=</span> RVR<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    LPR_reg <span class="token operator">=</span> LPR<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>  <span class="token comment">// 抑制型神经元</span>
+    Vth <span class="token operator">=</span> VTR<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    R_period <span class="token operator">=</span> RPR<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    I_reset <span class="token operator">=</span> RCR<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    V_reset <span class="token operator">=</span> RVR<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    LPR_reg <span class="token operator">=</span> LPR<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// 提取泄漏参数</span>
+V_I_shift <span class="token operator">=</span> LPR_reg <span class="token operator">&amp;</span> <span class="token number">0x1F</span><span class="token punctuation">;</span>           <span class="token comment">// [4:0]</span>
+rnd_I_shift <span class="token operator">=</span> <span class="token punctuation">(</span>LPR_reg <span class="token operator">&gt;&gt;</span> <span class="token number">5</span><span class="token punctuation">)</span> <span class="token operator">&amp;</span> <span class="token number">0x1F</span><span class="token punctuation">;</span>  <span class="token comment">// [9:5]</span>
+rnd_V_shift <span class="token operator">=</span> <span class="token punctuation">(</span>LPR_reg <span class="token operator">&gt;&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span> <span class="token operator">&amp;</span> <span class="token number">0x1F</span><span class="token punctuation">;</span> <span class="token comment">// [14:10]</span>
+I_shift <span class="token operator">=</span> <span class="token punctuation">(</span>LPR_reg <span class="token operator">&gt;&gt;</span> <span class="token number">15</span><span class="token punctuation">)</span> <span class="token operator">&amp;</span> <span class="token number">0x1F</span><span class="token punctuation">;</span>     <span class="token comment">// [19:15]</span>
+V_shift <span class="token operator">=</span> <span class="token punctuation">(</span>LPR_reg <span class="token operator">&gt;&gt;</span> <span class="token number">20</span><span class="token punctuation">)</span> <span class="token operator">&amp;</span> <span class="token number">0x1F</span><span class="token punctuation">;</span>     <span class="token comment">// [24:20]</span>
+
+<span class="token comment">// 硬件流水线第1级：电流泄漏和条件电压更新</span>
+rnd_I <span class="token operator">=</span> I_old <span class="token operator">&gt;&gt;</span> I_shift<span class="token punctuation">;</span>
+I_new <span class="token operator">=</span> I_old <span class="token operator">-</span> <span class="token punctuation">(</span>rnd_I <span class="token operator">&gt;&gt;</span> rnd_I_shift<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// 始终执行</span>
+
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>period <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>  <span class="token comment">// 非不应期状态</span>
+    rnd_V <span class="token operator">=</span> V_old <span class="token operator">&gt;&gt;</span> V_shift<span class="token punctuation">;</span>
+    V_stage1 <span class="token operator">=</span> V_old <span class="token operator">+</span> <span class="token punctuation">(</span>I_old <span class="token operator">&gt;&gt;</span> V_I_shift<span class="token punctuation">)</span> <span class="token operator">-</span> <span class="token punctuation">(</span>rnd_V <span class="token operator">&gt;&gt;</span> rnd_V_shift<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    period_stage1 <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>  <span class="token comment">// 不应期状态</span>
+    V_stage1 <span class="token operator">=</span> V_old<span class="token punctuation">;</span>  <span class="token comment">// 电压保持不变</span>
+    period_stage1 <span class="token operator">=</span> period <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">;</span>  <span class="token comment">// 不应期计数器递减</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// 无条件清除SOR位（Stage 2开始前）</span>
+SOR<span class="token punctuation">[</span>spike_idx <span class="token operator">/</span> <span class="token number">32</span><span class="token punctuation">]</span><span class="token punctuation">.</span>bit<span class="token punctuation">[</span>spike_idx <span class="token operator">%</span> <span class="token number">32</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 硬件流水线第2级：阈值比较和脉冲生成</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>period_stage1 <span class="token operator">==</span> <span class="token number">0</span> <span class="token operator">&amp;&amp;</span> V_stage1 <span class="token operator">&gt;</span> Vth<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// 神经元发放脉冲</span>
+    SOR<span class="token punctuation">[</span>spike_idx <span class="token operator">/</span> <span class="token number">32</span><span class="token punctuation">]</span><span class="token punctuation">.</span>bit<span class="token punctuation">[</span>spike_idx <span class="token operator">%</span> <span class="token number">32</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>  <span class="token comment">// 设置脉冲位</span>
+    NSR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span><span class="token operator">++</span><span class="token punctuation">;</span>         <span class="token comment">// 液体状态计数器递增</span>
+    NCR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> I_reset<span class="token punctuation">;</span> <span class="token comment">// 电流复位</span>
+    NVR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> V_reset<span class="token punctuation">;</span> <span class="token comment">// 电压复位</span>
+    NPR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> R_period<span class="token punctuation">;</span> <span class="token comment">// 不应期复位</span>
+<span class="token punctuation">}</span> <span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>
+    <span class="token comment">// 神经元未发放脉冲（SOR位已经清零，保持为0）</span>
+    NCR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> I_new<span class="token punctuation">;</span>           <span class="token comment">// 更新电流</span>
+    NPR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> period_stage1<span class="token punctuation">;</span>   <span class="token comment">// 更新不应期计数器</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>period <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        NVR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> V_stage1<span class="token punctuation">;</span>    <span class="token comment">// 仅在原始period为0时更新电压</span>
+    <span class="token punctuation">}</span>
+    <span class="token comment">// 若原始period &gt; 0，电压寄存器保持不变</span>
+<span class="token punctuation">}</span>
+</code></pre><p><strong>关键特性：</strong></p>
+<ol>
+<li><strong>流水线时序</strong>：两级流水线在单个时钟周期内完成，先更新状态，后判断脉冲</li>
+<li><strong>不应期处理</strong>：period先递减，然后用递减后的值进行阈值判断</li>
+<li><strong>SOR清除策略</strong>：Stage 2开始前无条件清除SOR位，确保干净的初始状态</li>
+<li><strong>SOR写入策略</strong>：若产生脉冲则设置位为1，否则保持清零状态</li>
+<li><strong>电压更新条件</strong>：仅在非不应期时更新电压，不应期内电压保持不变</li>
+</ol>
+<h4 id="2-updg32个神经元组状态更新">2. updg（32个神经元组状态更新） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>并行更新32个连续神经元的状态，执行32路并行LIF神经元模型计算。<strong>重要：本指令直接向SOR[group]写入完整的32位数据，不读取原有SOR值</strong></td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0010111</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从rs1获取神经元组索引（0-31），计算起始神经元索引<br>2. 并行处理32个神经元的状态更新<br>3. 每个神经元执行与upds相同的LIF模型计算<br>4. 脉冲输出结果直接写入SOR[group]寄存器，每位对应一个神经元（只写不读）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">// 神经元组索引</span>
+neuron_group <span class="token operator">=</span> R<span class="token punctuation">[</span>rs1<span class="token punctuation">]</span> <span class="token operator">&amp;</span> <span class="token number">0x1F</span><span class="token punctuation">;</span>    <span class="token comment">// 取值范围0-31</span>
+
+<span class="token comment">// 计算起始索引</span>
+neuron_base <span class="token operator">=</span> neuron_group <span class="token operator">*</span> <span class="token number">32</span><span class="token punctuation">;</span> <span class="token comment">// 神经元起始索引（0, 32, 64, ..., 992）</span>
+
+<span class="token comment">// 并行处理32个神经元，构建完整的32位脉冲输出值</span>
+<span class="token class-name">uint32_t</span> spike_output <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>  <span class="token comment">// 初始化32位脉冲输出值</span>
+<span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> <span class="token number">32</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    neuron_idx <span class="token operator">=</span> neuron_base <span class="token operator">+</span> i<span class="token punctuation">;</span>
+
+    <span class="token comment">// 对每个神经元执行与upds相同的LIF模型计算</span>
+    <span class="token comment">// [详细算法与upds指令相同，此处省略]</span>
+
+    <span class="token comment">// 状态更新</span>
+    NCR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> I_new<span class="token punctuation">;</span>
+    NVR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> V_new<span class="token punctuation">;</span>
+    NSR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> state_new<span class="token punctuation">;</span>
+    NPR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> period_new<span class="token punctuation">;</span>
+
+    <span class="token comment">// 根据脉冲生成结果设置对应位</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>spike_generated<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        spike_output <span class="token operator">|=</span> <span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> i<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// 设置第i位</span>
+    <span class="token punctuation">}</span>
+    <span class="token comment">// 不需要显式清除位，因为spike_output初始化为0</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// 直接写入完整的32位脉冲输出到SOR（只写不读）</span>
+SOR<span class="token punctuation">[</span>neuron_group<span class="token punctuation">]</span> <span class="token operator">=</span> spike_output<span class="token punctuation">;</span>
+</code></pre><p><strong>性能优势：</strong></p>
+<ul>
+<li><strong>并行度</strong>: 32路并行处理，显著提高计算效率</li>
+<li><strong>缓存友好</strong>: 连续访问内存，提高缓存命中率</li>
+<li><strong>指令开销</strong>: 单条指令完成32个神经元更新，减少指令开销</li>
+</ul>
+<h4 id="3-upda全部神经元状态更新">3. upda（全部神经元状态更新） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>更新所有1024个神经元的状态，适用于神经网络的全局状态更新操作。<strong>重要：本指令直接写入所有32个SOR寄存器，每个寄存器独立计算并写入，不读取原有SOR值</strong></td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0100111</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 无需操作数，直接更新所有神经元<br>2. 从神经元0开始，依次处理到神经元1023<br>3. 每个神经元执行完整的LIF模型计算<br>4. 每处理完32个神经元，直接写入对应的SOR寄存器（只写不读）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">// 全局神经元状态更新</span>
+<span class="token comment">// 处理所有32个SOR寄存器，每个寄存器对应32个神经元</span>
+<span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>sor_idx <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> sor_idx <span class="token operator">&lt;</span> <span class="token number">32</span><span class="token punctuation">;</span> sor_idx<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token class-name">uint32_t</span> spike_output <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>  <span class="token comment">// 初始化当前SOR寄存器的32位输出值</span>
+    <span class="token class-name">uint32_t</span> base_neuron <span class="token operator">=</span> sor_idx <span class="token operator">*</span> <span class="token number">32</span><span class="token punctuation">;</span>  <span class="token comment">// 当前组的起始神经元索引</span>
+
+    <span class="token comment">// 处理当前组的32个神经元</span>
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>bit_idx <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> bit_idx <span class="token operator">&lt;</span> <span class="token number">32</span><span class="token punctuation">;</span> bit_idx<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        neuron_idx <span class="token operator">=</span> base_neuron <span class="token operator">+</span> bit_idx<span class="token punctuation">;</span>
+        spike_idx <span class="token operator">=</span> neuron_idx<span class="token punctuation">;</span>  <span class="token comment">// 脉冲输出位置与神经元索引一致</span>
+
+        <span class="token comment">// 对每个神经元执行与upds相同的LIF模型计算</span>
+        <span class="token comment">// [详细算法与upds指令相同]</span>
+
+        <span class="token comment">// 读取当前状态</span>
+        I_old <span class="token operator">=</span> NCR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span><span class="token punctuation">;</span>
+        V_old <span class="token operator">=</span> NVR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span><span class="token punctuation">;</span>
+        period <span class="token operator">=</span> NPR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+        <span class="token comment">// 确定神经元类型和参数</span>
+        neuron_type <span class="token operator">=</span> NTR<span class="token punctuation">[</span>neuron_idx <span class="token operator">/</span> <span class="token number">32</span><span class="token punctuation">]</span> <span class="token operator">&gt;&gt;</span> <span class="token punctuation">(</span>neuron_idx <span class="token operator">%</span> <span class="token number">32</span><span class="token punctuation">)</span> <span class="token operator">&amp;</span> <span class="token number">1</span><span class="token punctuation">;</span>
+        <span class="token comment">// [参数获取逻辑与upds相同]</span>
+
+        <span class="token comment">// 执行LIF模型计算</span>
+        <span class="token comment">// [状态更新逻辑与upds相同]</span>
+
+        <span class="token comment">// 更新寄存器状态</span>
+        NCR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> I_new<span class="token punctuation">;</span>
+        NVR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> V_new<span class="token punctuation">;</span>
+        NSR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> state_new<span class="token punctuation">;</span>
+        NPR<span class="token punctuation">[</span>neuron_idx<span class="token punctuation">]</span> <span class="token operator">=</span> period_new<span class="token punctuation">;</span>
+
+        <span class="token comment">// 根据脉冲生成结果设置对应位</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>spike_generated<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            spike_output <span class="token operator">|=</span> <span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> bit_idx<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// 设置对应位</span>
+        <span class="token punctuation">}</span>
+        <span class="token comment">// 不需要显式清除位，因为spike_output初始化为0</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// 直接写入完整的32位脉冲输出到SOR（只写不读）</span>
+    SOR<span class="token punctuation">[</span>sor_idx<span class="token punctuation">]</span> <span class="token operator">=</span> spike_output<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p><strong>应用场景：</strong></p>
+<ul>
+<li><strong>时间步推进</strong>: 神经网络模拟中的全局时间步更新</li>
+<li><strong>同步计算</strong>: 确保所有神经元状态同步更新</li>
+<li><strong>批量处理</strong>: 避免循环调用单个神经元更新指令</li>
+</ul>
+<hr>
+<h3 id="液体状态处理指令">液体状态处理指令 </h3>
+<p>液体状态处理指令提供高效的神经元状态乘累加运算，支持全连接层计算。</p>
+<h4 id="1-mac_ns神经元状态乘累加">1. mac_ns（神经元状态乘累加） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>将通用寄存器中的8个8位有符号权值与指定NSR组中的8个神经元状态进行乘累加运算，实现全连接层计算</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0001000</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 从rs1获取权值数据（8个8位有符号数）<br>2. 从rs2获取NSR组索引（0-127），计算8个NSR起始索引<br>3. 执行8路并行乘累加运算<br>4. 将累加结果写入rd指定的通用寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">// 权值和NSR组索引</span>
+weight_reg <span class="token operator">=</span> R<span class="token punctuation">[</span>rs1<span class="token punctuation">]</span><span class="token punctuation">;</span>              <span class="token comment">// 包含8个8位有符号权值的64位数据</span>
+nsr_group <span class="token operator">=</span> R<span class="token punctuation">[</span>rs2<span class="token punctuation">]</span> <span class="token operator">&amp;</span> <span class="token number">0x7F</span><span class="token punctuation">;</span>        <span class="token comment">// NSR组索引，取值范围0-127</span>
+result_reg <span class="token operator">=</span> rd<span class="token punctuation">;</span>                  <span class="token comment">// 结果寄存器索引</span>
+
+<span class="token comment">// 计算NSR起始索引</span>
+nsr_base <span class="token operator">=</span> nsr_group <span class="token operator">*</span> <span class="token number">8</span><span class="token punctuation">;</span>         <span class="token comment">// NSR起始索引（0, 8, 16, ..., 1016）</span>
+
+<span class="token comment">// 乘累加计算</span>
+<span class="token class-name">int64_t</span> accumulator <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> <span class="token number">8</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// 提取8位有符号权值（符号扩展到64位）</span>
+    <span class="token class-name">int8_t</span> weight <span class="token operator">=</span> <span class="token punctuation">(</span>weight_reg <span class="token operator">&gt;&gt;</span> <span class="token punctuation">(</span>i <span class="token operator">*</span> <span class="token number">8</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">&amp;</span> <span class="token number">0xFF</span><span class="token punctuation">;</span>
+    <span class="token class-name">int64_t</span> signed_weight <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token class-name">int64_t</span><span class="token punctuation">)</span>weight<span class="token punctuation">;</span>  <span class="token comment">// 符号扩展</span>
+    
+    <span class="token comment">// 读取NSR状态值（8位无符号数扩展到64位）</span>
+    <span class="token class-name">uint8_t</span> state <span class="token operator">=</span> NSR<span class="token punctuation">[</span>nsr_base <span class="token operator">+</span> i<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token class-name">int64_t</span> signed_state <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token class-name">int64_t</span><span class="token punctuation">)</span>state<span class="token punctuation">;</span>
+    
+    <span class="token comment">// 乘累加运算</span>
+    accumulator <span class="token operator">+=</span> signed_weight <span class="token operator">*</span> signed_state<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// 写入结果寄存器</span>
+R<span class="token punctuation">[</span>result_reg<span class="token punctuation">]</span> <span class="token operator">=</span> accumulator<span class="token punctuation">;</span>
+</code></pre><p><strong>数据类型说明：</strong></p>
+<ul>
+<li><strong>权值数据</strong>: 8位有符号整数，范围-128到+127</li>
+<li><strong>状态数据</strong>: 8位无符号整数，范围0到255</li>
+<li><strong>累加结果</strong>: 64位有符号整数，范围-2<sup>63到2</sup>63-1</li>
+</ul>
+<p><strong>应用场景：</strong></p>
+<ul>
+<li><strong>全连接层</strong>: 神经网络全连接层的权值-状态乘累加</li>
+<li><strong>状态分析</strong>: 基于神经元液体状态的模式识别</li>
+<li><strong>特征提取</strong>: 从神经元状态中提取高级特征</li>
+</ul>
+<hr>
+<h3 id="spm优化加速指令">SPM优化加速指令 </h3>
+<p>SPM优化加速指令提供专门的硬件优化功能，包括卷积窗口加载和稀疏连接压缩计算，旨在提高神经网络计算的效率。</p>
+<h4 id="1-self_sv卷积窗口自循环加载">1. self_sv（卷积窗口自循环加载） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>从rs1高32位读取SPM加载窗口数据首地址、rs1低32位读取kernel大小、rs2低32位读取channel通道连续数，进行卷积窗口自循环加载到SVR脉冲向量寄存器中。固定满载1024向量数到SVR[31:0]，数据不足时补零，溢出时触发异常。实现卷积计算中窗口数据的高效加载与复用，支持多通道卷积核的滑动窗口操作。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0011011</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解码rs1：高32位获取SPM窗口数据首地址，低32位获取kernel大小（卷积核尺寸）<br>2. 解码rs2：低32位获取channel通道连续数（多通道处理参数）<br>3. 计算实际数据量：窗口大小×channel数，检查是否溢出1024<br>4. 若溢出则触发异常，否则继续执行<br>5. 从SPM指定地址开始进行自循环加载，按卷积窗口滑动模式读取数据<br>6. 固定加载1024向量到SVR[31:0]，数据不足时补零，形成脉冲向量格式</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>// 参数解码
+SPM首地址 = R[rs1][63:32]
+kernel大小 = R[rs1][31:0] 
+channel数 = R[rs2][31:0]  // kernel数量 = channel数量
+
+// 计算数据量并检查溢出
+实际数据量 = kernel大小 * channel数
+if (实际数据量 &gt; 1024):
+    触发异常
+
+// 简化公式：连续复制整个数据块
+SVR[31:0][31:0] = 数据转脉冲(Mem[R[rs1][63:32] : R[rs1][63:32] + R[rs1][31:0] * R[rs2][31:0]]) ∪ 补零到1024位
+
+// 详细实现过程
+对于 i = 0 到 1023:
+    if (i &lt; 实际数据量):
+        // 连续内存读取：在指定范围内按线性顺序访问
+        数据地址 = R[rs1][63:32] + i
+        加载数据 = SPM[数据地址]
+        脉冲值 = 数据转脉冲(加载数据)
+    else:
+        // 补零处理：数据不足1024时自动补零
+        脉冲值 = 0
+    
+    // 写入SVR寄存器（固定范围SVR[31:0]）
+    bit_pos = i % 32
+    svr_idx = i // 32
+    SVR[svr_idx][bit_pos] = 脉冲值
+</code></pre><p><strong>特性说明：</strong></p>
+<ul>
+<li><strong>SPM访问</strong>: 指令直接访问片上存储器（SPM），实现高速数据加载</li>
+<li><strong>窗口循环</strong>: 支持卷积窗口的自动滑动和数据复用，优化卷积计算效率</li>
+<li><strong>多通道支持</strong>: 通过channel参数支持多通道卷积核的并行加载</li>
+<li><strong>脉冲转换</strong>: 自动将加载的数据转换为脉冲向量格式，适配神经网络脉冲计算</li>
+<li><strong>异常处理</strong>: 当实际数据量超过1024时触发溢出异常，保证系统稳定性</li>
+<li><strong>自动补零</strong>: 当实际数据量不足1024时，自动在剩余位置填充0值</li>
+</ul>
+<h4 id="2-compre_sv在线压缩与纵向电流累计">2. compre_sv（在线压缩与纵向电流累计） </h4>
+<table>
+<thead>
+<tr>
+<th><strong>属性</strong></th>
+<th><strong>值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>指令类型</strong></td>
+<td>R型</td>
+</tr>
+<tr>
+<td><strong>功能描述</strong></td>
+<td>根据拓扑连接寄存器TVR中满载1024bit的连接关系进行SVR脉冲向量在线压缩，将压缩后的脉冲向量存储到128bit内部压缩寄存器CSR中。随后按照accmw指令的并行粒度和索引方式，从CSR压缩寄存器和WVR权值寄存器中取出源操作数进行纵向电流累计计算，结果写回NCR神经元电流寄存器。实现拓扑稀疏连接的高效计算优化。</td>
+</tr>
+<tr>
+<td><strong>编码字段</strong></td>
+<td><code>funct7=0001011</code>, <code>funct3=111</code>, <code>opcode=0101011</code></td>
+</tr>
+<tr>
+<td><strong>操作步骤</strong></td>
+<td>1. 解码rs1：高32位获取WVR权值组索引（0-7），低32位获取SVR脉冲组索引（0-7）<br>2. 解码rs2：获取目标NCR神经元电流寄存器索引（0-1023）<br>3. 读取TVR[31:0]全部1024bit拓扑连接关系<br>4. 根据TVR连接关系对SVR[31:0]进行在线压缩到128bit CSR<br>5. 从WVR和CSR中读取128个操作数对进行纵向乘累加计算<br>6. 将计算结果写回rs2索引的NCR寄存器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作表达式：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>WVR组索引 = R[rs1][63:32]  // 取值0-7，对应1组16个WVR
+SVR组索引 = R[rs1][31:0]   // 取值0-7，对应1组4个SVR  
+NCR索引 = R[rs2][31:0]     // 取值0-1023
+
+// 第一阶段：在线压缩操作
+// 1. 读取完整的拓扑连接关系（1024bit）
+拓扑连接位 = 0
+对于 i = 0 到 31:
+    拓扑连接位 |= (TVR[i] &lt;&lt; (i * 32))
+
+// 2. 根据拓扑连接关系压缩SVR到CSR
+压缩计数 = 0
+CSR[127:0] = 0  // 初始化内部压缩寄存器
+
+对于 bit = 0 到 1023:
+    if (拓扑连接位[bit] == 1):
+        if (压缩计数 &lt; 128):
+            // 获取SVR对应位置的脉冲值
+            svr_idx = bit // 32
+            bit_pos = bit % 32
+            脉冲值 = SVR[svr_idx][bit_pos]
+            
+            // 存储到CSR压缩寄存器
+            CSR[压缩计数] = 脉冲值
+            压缩计数++
+        // 超出128位则舍弃
+
+// 3. 不足128位补零（CSR已初始化为0，无需额外操作）
+
+// 第二阶段：纵向电流累计计算
+// 1. 读取WVR权值组（128个4bit权值）
+WVR起始索引 = WVR组索引 * 16
+累计结果 = NCR[NCR索引]  // 读取当前电流值
+
+// 2. 执行128次乘累加操作
+乘累加和 = 0
+对于 i = 0 到 127:
+    wvr_reg_idx = WVR起始索引 + (i // 8)  // 每个WVR存8个4bit权值
+    weight_pos = (i % 8) * 4
+    权值 = WVR[wvr_reg_idx][(weight_pos+3):weight_pos]
+    
+    脉冲值 = CSR[i]
+    
+    // 纵向乘累加：累计权值*脉冲乘积
+    乘累加和 += 权值 * 脉冲值
+
+// 3. 应用weight_shift并写回结果（直接左移）
+weight_shift = get_weight_shift(NCR索引)
+NCR[NCR索引] = 累计结果 + (乘累加和 &lt;&lt; weight_shift)
+</code></pre><p><strong>特性说明：</strong></p>
+<ul>
+<li><strong>拓扑感知</strong>: 根据TVR拓扑连接寄存器的连接关系进行智能压缩，支持稀疏神经网络</li>
+<li><strong>在线压缩</strong>: 实时将1024bit SVR数据压缩到128bit CSR，提高计算效率</li>
+<li><strong>压缩策略</strong>: 超出128位自动舍弃，不足128位自动补零，保证数据对齐</li>
+<li><strong>融合计算</strong>: 将压缩和乘累加操作融合为单条指令，减少访存开销</li>
+<li><strong>并行处理</strong>: 支持128个操作数对的并行乘累加计算，提升计算吞吐量</li>
+<li><strong>累计更新</strong>: 基于现有NCR电流值进行累计计算，支持多轮神经元状态更新</li>
+<li><strong>稀疏优化</strong>: 专为稀疏连接网络设计，有效减少无效计算和存储开销</li>
+</ul>
+<hr>
+<h2 id="指令编码总览">指令编码总览 </h2>
+<p><strong>说明</strong>：本表包含RVNE指令集的全部46个指令的完整编码信息。所有指令使用统一操作码0x2B（Custom-2扩展）。</p>
+<table>
+<thead>
+<tr>
+<th>指令类别</th>
+<th>指令名称</th>
+<th>opcode</th>
+<th>funct3</th>
+<th>funct7</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>加载</strong></td>
+<td>lw_wv</td>
+<td>0x2B</td>
+<td>0x0</td>
+<td>N/A</td>
+<td>I</td>
+</tr>
+<tr>
+<td></td>
+<td>ld_wv</td>
+<td>0x2B</td>
+<td>0x1</td>
+<td>N/A</td>
+<td>I</td>
+</tr>
+<tr>
+<td></td>
+<td>lw_sv</td>
+<td>0x2B</td>
+<td>0x2</td>
+<td>N/A</td>
+<td>I</td>
+</tr>
+<tr>
+<td></td>
+<td>ld_sv</td>
+<td>0x2B</td>
+<td>0x3</td>
+<td>N/A</td>
+<td>I</td>
+</tr>
+<tr>
+<td></td>
+<td>ld_v</td>
+<td>0x2B</td>
+<td>0x4</td>
+<td>N/A</td>
+<td>I</td>
+</tr>
+<tr>
+<td></td>
+<td>la_wv</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x00</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>la_sv</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x10</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>la_v</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x20</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>存储</strong></td>
+<td>sw_v</td>
+<td>0x2B</td>
+<td>0x5</td>
+<td>N/A</td>
+<td>S</td>
+</tr>
+<tr>
+<td></td>
+<td>sd_v</td>
+<td>0x2B</td>
+<td>0x6</td>
+<td>N/A</td>
+<td>S</td>
+</tr>
+<tr>
+<td></td>
+<td>sa_v</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x0A</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>移动</strong></td>
+<td>movdd_v</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x21</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>movdd_wv</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x22</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>movdd_sv</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x23</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>movw_v</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x01</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>movd_v</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x11</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>movd_g</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x41</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>movw_wv</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x02</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>movd_wv</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x12</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>movw_sv</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x03</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>movd_sv</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x13</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>脉冲传播</strong></td>
+<td>movw_so</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x04</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>mova_so</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x14</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>清零</strong></td>
+<td>clrs_ns</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x09</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>clrg_ns</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x19</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>clra_ns</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x29</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>clra_v</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x39</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>电流计算</strong></td>
+<td>accmw</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x35</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>accae</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x45</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>accmwe</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x55</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>dotae</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x26</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>accxc</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x65</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>acce</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x1C</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>accmse</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x2C</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>sdot</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x0C</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>传统计算</strong></td>
+<td>acch</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x05</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>acca</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x15</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>accm</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x25</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>doth</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x06</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>dota</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x16</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>状态更新</strong></td>
+<td>upds</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x07</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>updg</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x17</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>upda</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x27</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>MAC计算</strong></td>
+<td>mac_ns</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x08</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>优化</strong></td>
+<td>self_sv</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x1B</td>
+<td>R</td>
+</tr>
+<tr>
+<td></td>
+<td>compre_sv</td>
+<td>0x2B</td>
+<td>0x7</td>
+<td>0x0B</td>
+<td>R</td>
+</tr>
+</tbody>
+</table>
+<p><strong>编码字段说明</strong>：</p>
+<ul>
+<li><strong>opcode</strong>: 统一使用0x2B（Custom-2扩展操作码）</li>
+<li><strong>funct3</strong>: 用于区分指令的主要功能类别</li>
+<li><strong>funct7</strong>: R型指令使用，进一步细分指令功能；I型和S型指令标注为"N/A"</li>
+<li><strong>类型</strong>: I=立即数型，S=存储型，R=寄存器型</li>
+</ul>
+<hr>
+<h2 id="性能特性总结">性能特性总结 </h2>
+<table>
+<thead>
+<tr>
+<th>指令类别</th>
+<th>指令数量</th>
+<th>并行度范围</th>
+<th>主要特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>向量加载类</td>
+<td>8</td>
+<td>32-512bit</td>
+<td>支持多种数据宽度和目标寄存器</td>
+</tr>
+<tr>
+<td>向量写回类</td>
+<td>3</td>
+<td>32-512bit</td>
+<td>高效的批量数据写回</td>
+</tr>
+<tr>
+<td>数据移动类</td>
+<td>12</td>
+<td>32-1024bit</td>
+<td>通用寄存器与扩展寄存器双向传输，包含脉冲传播优化</td>
+</tr>
+<tr>
+<td>电流计算类</td>
+<td>13</td>
+<td>8-1024路</td>
+<td>高精度有符号权值-脉冲乘累加，包含传统计算接口</td>
+</tr>
+<tr>
+<td>SPM优化加速</td>
+<td>2</td>
+<td>128-1024位</td>
+<td>卷积优化和稀疏连接压缩</td>
+</tr>
+<tr>
+<td>状态更新类</td>
+<td>3</td>
+<td>1-1024个</td>
+<td>完整LIF神经元模型实现</td>
+</tr>
+<tr>
+<td>液体状态处理</td>
+<td>1</td>
+<td>8路</td>
+<td>神经元状态乘累加运算</td>
+</tr>
+<tr>
+<td>液体状态清零</td>
+<td>4</td>
+<td>1-1024个</td>
+<td>多粒度寄存器清零操作</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="总结">总结 </h2>
+<p>本文档提供了RVNE指令集的完整参考，涵盖了所有指令的详细规范、操作表达式和应用场景。RVNE指令集专为神经网络加速设计，提供了从基础数据移动到复杂神经元状态更新的全套硬件加速能力，支持多种精度、并行度和计算模式，是构建高性能神经网络处理器的重要基础。</p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
